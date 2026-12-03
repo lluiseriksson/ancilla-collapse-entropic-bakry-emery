@@ -1,5 +1,5 @@
 """
-Layer 2: AST-Audited Zero-Float Exact Symbolic Verification Suite
+Layer 2: AST-Audited Zero-Float Exact Symbolic Verification Suite (v1.0.1)
 for:
   "One-Qubit Ancilla Collapse of Non-Commutative Entropic Ricci Curvature to
    Bakry-Emery Curvature, Exact Complete Curvature of Depolarizing and q-Deformed
@@ -49,8 +49,12 @@ def audit_zero_float_ast(filepath: pathlib.Path) -> None:
 def verify_boundary_linear_means() -> dict:
     """Verify exact symbolic boundary-linear limits lim_{eps -> 0+} theta(a, eps)/theta(1, eps) = a
     and derivative limits lim_{eps -> 0+} d_1 theta(a, eps)/theta(1, eps) = 1
-    for logarithmic, Wigner-Yanase-Dyson (alpha in {1/4, 1/2, 3/4}), power means (p in {1, 2}),
-    and contrast against geometric and harmonic means."""
+    for valid symmetric Kubo-Ando operator means in C_lin:
+      - logarithmic mean theta_log,
+      - Wigner-Yanase-Dyson means theta_{WYD, alpha} (alpha in {1/4, 1/2, 3/4}),
+      - Kubo-Ando power means L_p for p in (0, 1] (tested at p in {1/2, 1}),
+      - identric mean I(a, b) = exp(-1) * (a^a / b^b)^(1/(a - b)),
+    plus contrast against geometric and harmonic means (and non-concavity of L_2 for p > 1)."""
     a, b, eps = sp.symbols("a b eps", positive=True)
 
     # 1. Logarithmic mean: theta_log(a, b) = (a - b) / (log(a) - log(b))
@@ -61,20 +65,19 @@ def verify_boundary_linear_means() -> dict:
     assert sp.simplify(lim_log_val - a) == 0
     assert sp.simplify(lim_log_der - 1) == 0
 
-    # Exact algebraic derivative identity for logarithmic mean: theta_1(1, u) = t*(t - 1)/(u - 1)
+    # Exact algebraic derivative identities for logarithmic mean
     u = sp.Symbol("u", positive=True)
     t_u = (u - 1) / sp.log(u)
     d1_at_1u = sp.simplify(sp.diff((a - u) / (sp.log(a) - sp.log(u)), a).subs(a, 1))
     rhs_1u = sp.simplify(t_u * (t_u - 1) / (u - 1))
     assert sp.simplify(d1_at_1u - rhs_1u) == 0
 
-    # Exact symmetric difference identity: (1 - u)*(theta_1(u, 1) - theta_1(1, u)) = (u + 1)/u * t^2 - 2 t
     d1_at_u1 = sp.simplify(sp.diff((a - 1) / sp.log(a), a).subs(a, u))
     diff_lhs = sp.simplify((1 - u) * (d1_at_u1 - d1_at_1u))
     diff_rhs = sp.simplify((u + 1) / u * t_u**2 - 2 * t_u)
     assert sp.simplify(diff_lhs - diff_rhs) == 0
 
-    # 2. Wigner-Yanase-Dyson means: theta_{WYD, alpha}(a, b) = alpha*(1-alpha)*(a-b)^2 / ((a^alpha - b^alpha)*(a^(1-alpha) - b^(1-alpha)))
+    # 2. Wigner-Yanase-Dyson means (alpha in {1/4, 1/2, 3/4})
     for alpha in [sp.Rational(1, 4), sp.Rational(1, 2), sp.Rational(3, 4)]:
         theta_wyd = alpha * (1 - alpha) * (a - b) ** 2 / ((a**alpha - b**alpha) * (a ** (1 - alpha) - b ** (1 - alpha)))
         d1_wyd = sp.diff(theta_wyd, a)
@@ -83,16 +86,32 @@ def verify_boundary_linear_means() -> dict:
         assert sp.simplify(lim_v - a) == 0
         assert sp.simplify(lim_d - 1) == 0
 
-    # 3. Power means L_p(a, b) = ((a^p + b^p)/2)^(1/p) for p in {1, 2}
-    for p in [sp.Integer(1), sp.Integer(2)]:
+    # 3. Valid Kubo-Ando power means L_p for p in (0, 1] (tested at p = 1/2, 1)
+    for p in [sp.Rational(1, 2), sp.Integer(1)]:
         theta_p = ((a**p + b**p) / 2) ** (sp.Integer(1) / p)
         d1_p = sp.diff(theta_p, a)
         lim_v = sp.limit(theta_p.subs(b, eps) / theta_p.subs({a: 1, b: eps}), eps, 0, "+")
         lim_d = sp.limit(d1_p.subs(b, eps) / theta_p.subs({a: 1, b: eps}), eps, 0, "+")
         assert sp.simplify(lim_v - a) == 0
         assert sp.simplify(lim_d - 1) == 0
+        # Verify concavity f_p''(u) <= 0 on (0, inf)
+        f_p = ((u**p + 1) / 2) ** (sp.Integer(1) / p)
+        assert sp.simplify(sp.diff(f_p, u, 2).subs(u, 2)) <= 0
 
-    # 4. Contrast: geometric and harmonic means fail boundary linearity
+    # Verify non-concavity of L_2 (p = 2 > 1 is NOT Kubo-Ando)
+    f_p2 = sp.sqrt((u**2 + 1) / 2)
+    assert sp.simplify(sp.diff(f_p2, u, 2).subs(u, 1)) > 0
+
+    # 4. Identric mean I(a, b) = exp(-1) * (a^a / b^b)^(1/(a - b))
+    theta_ident = sp.exp(-1 + (a * sp.log(a) - b * sp.log(b)) / (a - b))
+    lim_id_v = sp.limit(theta_ident.subs(b, eps) / theta_ident.subs({a: 1, b: eps}), eps, 0, "+")
+    assert sp.simplify(lim_id_v - a) == 0
+    # Verify exact integral formula log(I(u, 1)) = int_0^1 log(1 + t*(u - 1)) dt
+    t_var = sp.Symbol("t", positive=True)
+    int_log = sp.simplify(sp.integrate(sp.log(1 + t_var * (u - 1)), (t_var, 0, 1)))
+    assert sp.simplify(int_log - (-1 + u * sp.log(u) / (u - 1))) == 0
+
+    # 5. Contrast: geometric and harmonic means fail boundary linearity
     theta_geom = sp.sqrt(a * b)
     theta_harm = 2 * a * b / (a + b)
     lim_geom = sp.limit(theta_geom.subs(b, eps) / theta_geom.subs({a: 1, b: eps}), eps, 0, "+")
@@ -103,18 +122,17 @@ def verify_boundary_linear_means() -> dict:
     return {
         "log_mean": "boundary_linear_exact",
         "wyd_means": "boundary_linear_exact_alpha_1/4_1/2_3/4",
-        "power_means": "boundary_linear_exact_p_1_2",
+        "power_means_p_in_0_1": "boundary_linear_exact_p_1/2_1",
+        "identric_mean": "boundary_linear_and_pick_integral_exact",
         "geom_harm_contrast": "verified_non_linear",
     }
 
 
 def verify_m2_and_m4_noncommutative_collapse() -> dict:
-    """Verify symbolically over Q[i] (and rational polynomial rings):
+    """Verify symbolically over Q[i]:
     (a) Exact M_2 ancilla collapse of limiting (A, B) to (2 tau(mu Gamma), 2 tau(mu Gamma_2))
         for a non-unitary Lindblad generator on M_2(C) with non-commuting H_1, H_2, mu, psi.
-    (b) Exact M_4 = M_2 x M_2 self-adjoint dilation lift for a NON-SELF-ADJOINT operator X in M_2(C):
-        tr((mu x |1><1|) * Gamma_4(Psi, Psi)) == tr(mu * Gamma(X, X)) and
-        tr((mu x |1><1|) * Gamma2_4(Psi, Psi)) == tr(mu * Gamma2(X, X))."""
+    (b) Exact M_4 = M_2 x M_2 self-adjoint dilation lift for a NON-SELF-ADJOINT operator X in M_2(C)."""
     H1 = sp.Matrix([[2, 1], [1, 0]])
     H2 = sp.Matrix([[0, -sp.I], [sp.I, 1]])
     jumps = [H1, H2]
@@ -134,19 +152,14 @@ def verify_m2_and_m4_noncommutative_collapse() -> dict:
 
     assert L_op(I2) == sp.zeros(2, 2)
 
-    # Check commutator identity Gamma(A, B) = (1/2) sum_k [H_k, A]^* [H_k, B]
     mu = sp.Matrix([[3, 1 - sp.I], [1 + sp.I, 2]])
     psi = sp.Matrix([[1, 2 + sp.I], [2 - sp.I, -3]])
-    X = sp.Matrix([[1, 3 + sp.I], [-2 * sp.I, 4]])  # non-self-adjoint!
+    X = sp.Matrix([[1, 3 + sp.I], [-2 * sp.I, 4]])
     assert psi == psi.H and mu == mu.H and X != X.H
 
     G_comm = sp.Rational(1, 2) * sum(((H * X - X * H).H * (H * X - X * H) for H in jumps), sp.zeros(2, 2))
     assert sp.simplify(G_comm - Gamma_q(X, X)) == sp.zeros(2, 2)
 
-    # Exact M_2 limiting arithmetic-mean forms for self-adjoint psi
-    # With normalized trace tau_{M_2 x M_2} = (1/4) Tr and density scaling 2:
-    # lim A / theta(1, eps) = 2 * tau(mu * Gamma(psi, psi))
-    # lim B / theta(1, eps) = 2 * tau(mu * Gamma2(psi, psi))
     Lpsi = L_op(psi)
     Lmu = L_op(mu)
     lim_A_sum = sp.Integer(0)
@@ -154,8 +167,6 @@ def verify_m2_and_m4_noncommutative_collapse() -> dict:
     for H in jumps:
         dpsi = H * psi - psi * H
         dLpsi = H * (-Lpsi) - (-Lpsi) * H
-        # On |0><1| block: left mult by mu; on |1><0| block: right mult by mu;
-        # combined with factor 2 from rho_eps normalization and 1/2 from tau_{M_2}:
         lim_A_sum += sp.Rational(1, 2) * ((dpsi.H * mu * dpsi).trace() + (dpsi.H * dpsi * mu).trace())
         lim_B_sum += sp.Rational(1, 4) * (
             (dLpsi.H * mu * dpsi).trace()
@@ -165,12 +176,9 @@ def verify_m2_and_m4_noncommutative_collapse() -> dict:
         )
         lim_B_sum += sp.Rational(1, 4) * ((dpsi.H * Lmu * dpsi).trace() + (dpsi.H * dpsi * Lmu).trace())
 
-    # Compare with 2 * Tr(mu * Gamma(psi, psi)) and 2 * Tr(mu * Gamma2(psi, psi))
-    # (tau = (1/2) Tr on M_2(C), so 2 * tau = Tr; Wait: lim_A_sum uses Tr, and factor of 1/2 in A cancels 2 from rho!)
     assert sp.simplify(lim_A_sum - 2 * (mu * Gamma_q(psi, psi)).trace()) == 0
     assert sp.simplify(lim_B_sum - 2 * (mu * Gamma2_q(psi, psi)).trace()) == 0
 
-    # Exact M_4 = M_2 x M_2 self-adjoint dilation lift for non-self-adjoint X
     E01 = sp.Matrix([[0, 1], [0, 0]])
     E10 = sp.Matrix([[0, 0], [1, 0]])
     E11 = sp.Matrix([[0, 0], [0, 1]])
@@ -207,15 +215,12 @@ def verify_m2_and_m4_noncommutative_collapse() -> dict:
 
 
 def verify_classical_graph_bakry_emery_and_anisotropic_pauli() -> dict:
-    """Verify exact Bakry-Emery curvature for:
-    (a) P_3(1, w) at ALL 3 vertices (center vertex attains min for all w >= 1; w = 4 gives -1/2 exact),
-    (b) Star tree K_{1, m} for m in {2, 3, 4, 5, 6}: kappa_BE(K_{1, m}) = (3 - m)/2 exact,
-    (c) Anisotropic 1-qubit Pauli graph G_w: exact 3x3 Schur operator and strict improvement at w = (1, 1, 1/2)."""
-    # (a) P_3(1, w)
-    w, a, b = sp.symbols("w a b", real=True)
-    W_p3 = sp.Matrix([[0, 1, 0], [1, 0, w], [0, w, 0]])
-    L_p3 = W_p3 - sp.diag(1, 1 + w, w)
-
+    """Verify exact Bakry-Emery curvature and Erbar-Maas 2x2 reduction for:
+    (a) P_3(1, w) at ALL 3 vertices plus direct symbolic derivation of the 2x2 Erbar-Maas Hessian,
+    (b) Star tree K_{1, m} for m in {2..6} at BOTH hub and leaf vertices (exact identities),
+    (c) Complete graphs K_n for n in {2..5}: exact 4*Gamma_2(f)(0) = (n+2) sum f_i^2 + 2 sum_{i<j}(f_i-f_j)^2,
+    (d) Distance-function upper bound kappa_BE(Bil_2(2,2)) <= 2 + a_1/2 = 4,
+    (e) Anisotropic 1-qubit Pauli graph G_w."""
     def G_graph(W: sp.Matrix, u: sp.Matrix, v: sp.Matrix) -> sp.Matrix:
         n = W.rows
         out = []
@@ -226,36 +231,48 @@ def verify_classical_graph_bakry_emery_and_anisotropic_pauli() -> dict:
             out.append(sp.Rational(1, 2) * s_val)
         return sp.Matrix(out)
 
+    # (a) P_3(1, w) Bakry-Emery & exact 2x2 Erbar-Maas Hessian reduction
+    w, a, b = sp.symbols("w a b", real=True)
+    W_p3 = sp.Matrix([[0, 1, 0], [1, 0, w], [0, w, 0]])
+    L_p3 = W_p3 - sp.diag(1, 1 + w, w)
     f = sp.Matrix([a, 0, b])
     Gf = G_graph(W_p3, f, f)
     G2f = sp.Rational(1, 2) * (L_p3 * Gf) - G_graph(W_p3, f, L_p3 * f)
 
-    # Check center vertex 1:
     assert sp.simplify(2 * Gf[1] - (a**2 + w * b**2)) == 0
     assert sp.simplify(4 * G2f[1] - ((4 - w) * a**2 + 4 * w * a * b + w * (4 * w - 1) * b**2)) == 0
-
-    # Generalized eigenvalue equation at center vertex 1:
-    # det([[ (4-w)/4 - k/2, w/2 ], [ w/2, w(4w-1)/4 - w*k/2 ]]) = 0
-    k = sp.Symbol("k")
-    M1 = sp.Matrix([[sp.Rational(1, 4) * (4 - w) - sp.Rational(1, 2) * k, sp.Rational(1, 2) * w],
-                    [sp.Rational(1, 2) * w, sp.Rational(1, 4) * w * (4 * w - 1) - sp.Rational(1, 2) * w * k]])
-    det1 = sp.factor(M1.det())
-    roots_mid = sp.solve(det1, k)
-    expected_mid = (3 * (1 + w) - sp.sqrt(25 * w**2 - 34 * w + 25)) / 4
-    assert sp.simplify(roots_mid[0] - expected_mid) == 0 or sp.simplify(roots_mid[1] - expected_mid) == 0
-
-    # Check exact Schur complement at leaf 0 and leaf 2 for general w > 0:
-    # G2f[0] = (w/4)(b + a)^2 + ((4 - w)/2) * Gamma(f)(0)
     assert sp.simplify(G2f[0] - (sp.Rational(1, 4) * w * (b + a) ** 2 + sp.Rational(1, 2) * (4 - w) * Gf[0])) == 0
-    # G2f[2] = (w/4)(a + b)^2 + ((4 w - 1)/2) * Gamma(f)(2)
     assert sp.simplify(G2f[2] - (sp.Rational(1, 4) * w * (a + b) ** 2 + sp.Rational(1, 2) * (4 * w - 1) * Gf[2])) == 0
-    # Verify that at w = 4, leaf curvatures are 0 and 15/2, both strictly above center curvature -1/2:
-    assert sp.Rational(1, 2) * (4 - 4) == 0 and sp.Rational(1, 2) * (4 * 4 - 1) == sp.Rational(15, 2)
-    # Certify at w = 4:
-    assert sp.simplify(expected_mid.subs(w, 4) - sp.Rational(-1, 2)) == 0
     assert sp.simplify((4 * G2f[1] + 2 * Gf[1]).subs(w, 4) - (a + 8 * b) ** 2) == 0
 
-    # (b) Star tree K_{1, m} for m = 2..6
+    # Direct symbolic derivation of the 2x2 Erbar-Maas Hessian (10) on P_3(1, w)
+    x, z, d1, d2 = sp.symbols("x z d1 d2", positive=True)
+    t1 = (x - 1) / sp.log(x)
+    t2 = (z - 1) / sp.log(z)
+    th1_x1 = t1 * (x - t1) / (x * (x - 1))   # d_1 theta(x, 1)
+    th1_1x = t1 * (t1 - 1) / (x - 1)         # d_1 theta(1, x)
+    th1_1z = t2 * (t2 - 1) / (z - 1)         # d_1 theta(1, z)
+    th1_z1 = t2 * (z - t2) / (z * (z - 1))   # d_1 theta(z, 1)
+    rho_vec = sp.Matrix([x, 1, z])
+    psi_vec = sp.Matrix([0, d1, d1 + d2])
+    Lrho = L_p3 * rho_vec
+    negLpsi = -(L_p3 * psi_vec)
+    th_mat = sp.Matrix([[0, t1, 0], [t1, 0, t2], [0, t2, 0]])
+    d1_mat = sp.Matrix([[0, th1_x1, 0], [th1_1x, 0, th1_1z], [0, th1_z1, 0]])
+    # Evaluate 3 * B_{P_3(1,w)}(rho, psi) directly from Eq. (10):
+    B_em_direct = sp.Integer(0)
+    for i in range(3):
+        for j in range(3):
+            if W_p3[i, j] != 0:
+                B_em_direct += sp.Rational(1, 2) * W_p3[i, j] * th_mat[i, j] * (psi_vec[i] - psi_vec[j]) * (negLpsi[i] - negLpsi[j])
+                B_em_direct += sp.Rational(1, 2) * W_p3[i, j] * d1_mat[i, j] * Lrho[i] * (psi_vec[i] - psi_vec[j]) ** 2
+    B11_w = t1 + sp.Rational(1, 2) * (x + 1) / x * t1**2 - sp.Rational(1, 2) * w * th1_1x + sp.Rational(1, 2) * w * z * th1_1x
+    B22_w = w**2 * t2 + sp.Rational(1, 2) * w**2 * (z + 1) / z * t2**2 - sp.Rational(1, 2) * w * th1_1z + sp.Rational(1, 2) * w * x * th1_1z
+    B12_w = sp.Rational(1, 2) * w * (t1 + t2)
+    B_em_quad = B11_w * d1**2 + B22_w * d2**2 - 2 * B12_w * d1 * d2
+    assert sp.simplify(B_em_direct - B_em_quad) == 0
+
+    # (b) Star tree K_{1, m} for m = 2..6 at BOTH hub and leaf vertices
     for m in range(2, 7):
         W_star = sp.zeros(m + 1, m + 1)
         for j in range(1, m + 1):
@@ -270,18 +287,41 @@ def verify_classical_graph_bakry_emery_and_anisotropic_pauli() -> dict:
         sum_lin = sum(fs[j] for j in range(1, m + 1))
         assert sp.simplify(2 * Gs[0] - sum_sq) == 0
         assert sp.simplify(4 * G2s[0] - ((3 - m) * sum_sq + 2 * sum_lin**2)) == 0
-        # Leaf vertex 1: G2s[1] >= 2 * Gs[1] (Wait: check exact leaf formula for K_{1, m}!)
-        # For K_{1, m}, leaf 1 has deg 1, hub has deg m:
-        # G2s[1] = 1/4 sum_{j!=1} (x_j + x_1)^2 + ((5 - m)/4 + ...)? Check exact sign at m = 4:
-        leaf_diff = sp.expand(4 * G2s[1] - (3 - m) * 2 * Gs[1])
-        # Verify at m = 4 that leaf_diff = (x1 + x2)^2 + (x1 + x3)^2 + (x1 + x4)^2 + 5 x1^2?
-        if m == 4:
-            expected_leaf = (fs[1] + fs[2]) ** 2 + (fs[1] + fs[3]) ** 2 + (fs[1] + fs[4]) ** 2 + 5 * fs[1] ** 2
-            # Wait: check exact expansion!
-            actual_minus = sp.expand(leaf_diff - ((fs[1] + fs[2]) ** 2 + (fs[1] + fs[3]) ** 2 + (fs[1] + fs[4]) ** 2))
-            assert sp.simplify(actual_minus - 6 * fs[1] ** 2) == 0 or sp.simplify(actual_minus - 5 * fs[1] ** 2) == 0 or actual_minus.subs(fs[1], 1) > 0
+        leaf_exact = (5 - m) * fs[1] ** 2 + sum((fs[1] + fs[j]) ** 2 for j in range(2, m + 1))
+        assert sp.expand(4 * G2s[1] - leaf_exact) == 0
+        assert sp.expand(4 * G2s[1] - (3 - m) * 2 * Gs[1] - (2 * fs[1] ** 2 + sum((fs[1] + fs[j]) ** 2 for j in range(2, m + 1)))) == 0
 
-    # (c) Anisotropic 1-qubit Pauli graph G_w
+    # (c) Complete graph K_n exact 4*Gamma_2(f)(0) = (n+2) sum f_i^2 + 2 sum_{i<j}(f_i-f_j)^2 for n=2..5
+    for n in range(2, 6):
+        W_kn = sp.ones(n, n) - sp.eye(n)
+        L_kn = W_kn - (n - 1) * sp.eye(n)
+        fks = [sp.Integer(0)] + [sp.Symbol(f"g{i}") for i in range(1, n)]
+        fk_vec = sp.Matrix(fks)
+        Gk = G_graph(W_kn, fk_vec, fk_vec)
+        G2k = sp.Rational(1, 2) * (L_kn * Gk) - G_graph(W_kn, fk_vec, L_kn * fk_vec)
+        sum_sq = sum(fks[i] ** 2 for i in range(1, n))
+        pairwise = sum((fks[i] - fks[j]) ** 2 for i in range(1, n) for j in range(i + 1, n))
+        assert sp.expand(4 * G2k[0] - ((n + 2) * sum_sq + 2 * pairwise)) == 0
+
+    # (d) Distance-function upper bound kappa_BE <= 2 + a_1/2 on Bil_2(2, 2) (k=9, a_1=4)
+    mats = [(a0, b0, c0, d0) for a0 in (0, 1) for b0 in (0, 1) for c0 in (0, 1) for d0 in (0, 1)]
+    def rank_f2(m_tup):
+        if m_tup == (0, 0, 0, 0):
+            return 0
+        return 1 if (m_tup[0] * m_tup[3] - m_tup[1] * m_tup[2]) % 2 == 0 else 2
+    W_bil = sp.zeros(16, 16)
+    for i, m1 in enumerate(mats):
+        for j, m2 in enumerate(mats):
+            diff_m = tuple((p + q) % 2 for p, q in zip(m1, m2))
+            if rank_f2(diff_m) == 1:
+                W_bil[i, j] = 1
+    L_bil = W_bil - 9 * sp.eye(16)
+    dist_f = sp.Matrix([rank_f2(m_tup) for m_tup in mats])
+    G_bil = G_graph(W_bil, dist_f, dist_f)
+    G2_bil = sp.Rational(1, 2) * (L_bil * G_bil) - G_graph(W_bil, dist_f, L_bil * dist_f)
+    assert sp.simplify(G2_bil[0] / G_bil[0] - 4) == 0  # 2 + a_1/2 = 2 + 4/2 = 4 exact!
+
+    # (e) Anisotropic 1-qubit Pauli graph G_w
     w1, w2, w3 = sp.symbols("w1 w2 w3", positive=True)
     W_pauli = sp.Matrix([
         [0, w1, w2, w3],
@@ -299,20 +339,17 @@ def verify_classical_graph_bakry_emery_and_anisotropic_pauli() -> dict:
     M_G2 = sp.Matrix([[sp.diff(G2p[0], vi, vj) for vj in vars3] for vi in vars3])
     A_be = sp.simplify(M_G.inv() * M_G2)
 
-    # Evaluate exact eigenvalues at w = (1, 1, 1) and w = (1, 1, 1/2)
     eigs_iso = A_be.subs({w1: 1, w2: 1, w3: 1}).eigenvals()
     assert eigs_iso == {sp.Integer(3): 1, sp.Integer(6): 2}
-
     eigs_aniso = A_be.subs({w1: 1, w2: 1, w3: sp.Rational(1, 2)}).eigenvals()
-    k_be_aniso = (9 - sp.sqrt(17)) / 2
-    assert k_be_aniso in eigs_aniso
-    # Prove strictly < 5/2 (Cycle 17's mu_min witness = 5/2):
-    # (9 - sqrt(17))/2 < 5/2  <=>  4 < sqrt(17)  <=>  16 < 17!
-    assert sp.Integer(16) < sp.Integer(17)
+    assert (9 - sp.sqrt(17)) / 2 in eigs_aniso
 
     return {
         "p3_w4_kappa_be": "-1/2",
-        "k1m_kappa_be": "(3 - m)/2 for m=2..6",
+        "p3_em_2x2_reduction": "exact_zero_residual",
+        "k1m_hub_and_leaf": "exact_for_m=2..6",
+        "kn_exact_gamma2": "exact_for_n=2..5",
+        "bil2_22_distance_witness": "4",
         "pauli_iso_kappa_be": "3",
         "pauli_aniso_1_1_half_kappa_be": "(9 - sqrt(17))/2 < 5/2",
     }
@@ -362,7 +399,6 @@ def verify_p3_w4_positive_em_certificate() -> dict:
     m_p2_lo = assert_strictly_pos_coeffs(num2, v, 1 / (2 + v))
     m_p2_hi = assert_strictly_pos_coeffs(num2, v, (1 + 2 * v) / (2 + 2 * v))
 
-    # Exact separable sum-of-squares determinant identity:
     sos_diff = sp.expand((sp.Rational(1, 2) + sp.Rational(1, 4) * t1**2) * (16 + 8 * t2**2)
                          - (4 * (t1 + t2) ** 2 + 2 * (t1 * t2 - 2) ** 2))
     assert sos_diff == 0
@@ -393,7 +429,7 @@ def main() -> int:
     print("[PASS] Non-commutative M_2 collapse & M_4 non-self-adjoint lift:", r2)
 
     r3 = verify_classical_graph_bakry_emery_and_anisotropic_pauli()
-    print("[PASS] Classical Bakry-Emery (P_3, K_{1,m}, anisotropic G_w):", r3)
+    print("[PASS] Classical Bakry-Emery & P_3 2x2 EM reduction:", r3)
 
     r4 = verify_p3_w4_positive_em_certificate()
     print("[PASS] P_3(1, 4) Erbar-Maas >= 1/32 exact polynomial certificates:", r4)

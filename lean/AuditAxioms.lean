@@ -1,0 +1,19 @@
+import AncillaCollapseRicci
+
+#print axioms AncillaCollapseRicci.power_series_logmean_coeff
+#print axioms AncillaCollapseRicci.evalH_substH
+#print axioms AncillaCollapseRicci.evalH_pos_of_allPos
+#print axioms AncillaCollapseRicci.V1_pos_on_unit_interval
+#print axioms AncillaCollapseRicci.V2_pos_on_unit_interval
+#print axioms AncillaCollapseRicci.P1_pos_on_unit_interval
+#print axioms AncillaCollapseRicci.P2_pos_on_unit_interval
+#print axioms AncillaCollapseRicci.p3_separable_sos_determinant
+#print axioms AncillaCollapseRicci.p3_ge1_surplus_nonneg
+#print axioms AncillaCollapseRicci.p3_w4_bakry_emery_exact_sos
+#print axioms AncillaCollapseRicci.p3_w4_bakry_emery_exact_witness
+#print axioms AncillaCollapseRicci.star_tree_bakry_emery_exact
+#print axioms AncillaCollapseRicci.anisotropic_pauli_strict_improvement
+#print axioms AncillaCollapseRicci.lindblad_unital
+#print axioms AncillaCollapseRicci.lindblad_gns_symmetric
+#print axioms AncillaCollapseRicci.lindblad_carre_du_champ_commutator
+#print axioms AncillaCollapseRicci.ancilla_collapse_bochner_identity

@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies
+        run: python -m pip install --upgrade pip sympy pytest
+
+      - name: Run zero-float SymPy verification and pytest
+        run: |
+          python scripts/verify_ancilla_collapse.py
+          pytest -v
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Compile Lean 4 proofs and audit axioms
+        run: |
+          lean --version
+          lean -DwarningAsError=true -o lean/AncillaCollapseRicci.olean lean/AncillaCollapseRicci.lean
+          LEAN_PATH=lean lean -DwarningAsError=true lean/AuditAxioms.lean

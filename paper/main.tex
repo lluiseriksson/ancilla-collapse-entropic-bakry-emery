@@ -1,0 +1,784 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{patterns}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={One-Qubit Ancilla Collapse of Non-Commutative Entropic Ricci Curvature to Bakry-Emery Curvature},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\sa}{\mathrm{sa}}
+\newcommand{\cb}{\mathrm{cb}}
+\newcommand{\CM}{\mathrm{CM}}
+\newcommand{\EM}{\mathrm{EM}}
+\newcommand{\BE}{\mathrm{BE}}
+\newcommand{\WYD}{\mathrm{WYD}}
+\newcommand{\Clin}{\mathcal{C}_{\mathrm{lin}}}
+\newcommand{\RePart}{\operatorname{Re}}
+
+\title{\textbf{One-Qubit Ancilla Collapse of Non-Commutative Entropic Ricci Curvature to Bakry--\'Emery Curvature, Exact Complete Curvature of Depolarizing and $q$-Deformed Channels, and Entropic Curvature Sign-Flip on Trees}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Without auxiliary matrix systems, discrete entropic Ricci curvature $\kappa_{\EM}$ (Erbar--Maas, Mielke) and its non-commutative Carlen--Maas counterpart $\kappa_{\CM}$ are well known to be incomparable to discrete Bakry--\'Emery curvature $\kappa_{\BE}$: on complete graphs $K_n$, depolarizing channels, and weighted or unweighted trees, entropic curvature can strictly exceed $\kappa_{\BE}$ and even remain strictly positive when $\kappa_{\BE}<0$. We prove that tensoring by a \emph{single qubit ancilla} $M_2(\mathbb{C})$ collapses this incomparability universally. For every finite-dimensional tracial GNS-symmetric quantum Markov semigroup $(\mathcal{M},\tau,\mathcal{L})$ (including every finite weighted graph) and every symmetric Kubo--Ando operator mean $\theta(a,b)=b\,f(a/b)$ whose representing operator-monotone function $f$ is regularly varying of index $1$ at $+\infty$ (covering the Carlen--Maas logarithmic mean, all Wigner--Yanase--Dyson means $\alpha\in(0,1)$, all power means $L_p$ for $p>0$, and the identric mean), we prove the universal bound
+\[
+\kappa_{\theta}^{\cb}(\mathcal{L}) \;\le\; \kappa_{\theta}\!\big(\mathcal{L}\otimes\id_{M_2}\big) \;\le\; \kappa_{\BE}^{\sa}(\mathcal{L}).
+\]
+The mechanism is an exact boundary-linearization of the Kubo--Ando Fr\'echet derivative on the off-diagonal ancilla channel $\Psi=\psi\otimes\sigma_x$ at $\rho_\varepsilon\propto\mu\otimes|0\rangle\langle 0|+\varepsilon I_{\mathcal{M}}\otimes|1\rangle\langle 1|$, where unitality $\mathcal{L}(I_{\mathcal{M}})=0$ identically annihilates the singular $\partial_2\theta(\lambda_a,\varepsilon)$ derivative while concavity of $\theta$ guarantees automatic convergence $\partial_1\theta(\lambda_a,\varepsilon)/\theta(1,\varepsilon)\to 1$. A two-qubit self-adjoint dilation $M_4=M_2\otimes M_2$ further lifts the self-adjointness constraint on the test observable, yielding $\kappa_{\theta}(\mathcal{L}\otimes\id_{M_4})\le\kappa_{\BE}(\mathcal{L})$ and unconditionally $\kappa_{\theta}^{\cb}(\mathcal{L})\le\kappa_{\BE}^{\cb}(\mathcal{L})$.
+
+Combining this universal collapse with the Lieb--Bochner lower bound resolves Open Problem~8.1 of Eriksson (\texttt{ARR-2026-6RQ26PJ1H997STG2}): we establish the exact complete Carlen--Maas curvature $\kappa_{\CM}^{\cb}(K_n)=\kappa_{\CM}(K_n\otimes\id_{M_2})=\frac{n+2}{2}$ for all $n\ge 2$, $\kappa_{\CM}^{\cb}(\mathcal{L}_{\mathrm{dep},d})=\kappa_{\CM}^{\cb}(\mathcal{L}_{1\text{-loc}}^{(d,n)})=\frac{d^2+2}{2}=(\frac{1}{2}+\frac{1}{d^2})\lambda_1$ for all $d\ge 2$ and $n\ge 1$ (closing the $d=2$ gap $[3,\frac{10}{3}]$ to exact $3$), and $\kappa_{\CM}^{\cb}(\mathcal{L}_S)=\kappa_{\CM}^{\cb}(G_S)=2+\frac{a_1(S)}{2}$ across all three additive $q$-deformed classical association schemes $\mathrm{Bil}_q$, $\mathrm{Alt}_q$, and $\mathrm{Her}_{q^2}$, while strictly tightening anisotropic $1$-qubit Pauli bounds. Finally, we prove \emph{ancilla-induced entropic curvature sign-flip} on the $3$-vertex weighted path $P_3(1,4)$ via a completely float-free, Lean~4-certified algebraic proof:
+\[
+\kappa_{\EM}\!\big(P_3(1,4)\big) \;\ge\; \frac{1}{32} \;>\; 0 \;>\; -\frac{1}{2} \;=\; \kappa_{\BE}\!\big(P_3(1,4)\big) \;\ge\; \kappa_{\CM}\!\big(P_3(1,4)\otimes\id_{M_2}\big) \;\ge\; \kappa_{\CM}^{\cb}\!\big(P_3(1,4)\big).
+\]
+\end{abstract}
+
+\noindent\textbf{Keywords:} Non-commutative Ricci curvature, Carlen--Maas entropic curvature, Bakry--\'Emery curvature, Kubo--Ando operator means, quantum Markov semigroups, complete curvature, depolarizing channels, discrete trees, formal verification.
+
+\section{Introduction}
+
+Ricci curvature lower bounds on discrete spaces and finite-dimensional non-commutative probability spaces split into two principal geometric paradigms. The first is the \emph{Bakry--\'Emery} curvature-dimension criterion $\mathrm{CD}(\kappa,\infty)$, formulated via the carré du champ $\Gamma_{\mathcal{L}}$ and iterated carré du champ $\Gamma_2^{(\mathcal{L})}$ and studied extensively on graphs \cite{CushingLiuPeyerimhoff2017} and non-commutative quantum Markov semigroups (QMS) \cite{JungeZeng2015,WirthZhang2021,WirthZhang2023}. The second is the \emph{entropic Ricci curvature} of Erbar--Maas \cite{ErbarMaas2012} and Mielke \cite{Mielke2013} in the classical setting, lifted to tracial and KMS-symmetric QMS by Carlen--Maas \cite{CarlenMaas2017,CarlenMaas2020} and Datta--Rouz\'e \cite{DattaRouze2020}, where curvature is defined as $\kappa$-geodesic convexity of the relative entropy with respect to a non-commutative Wasserstein metric induced by a symmetric Kubo--Ando operator mean $\theta$ (specifically the logarithmic mean $\theta_{\log}(a,b)=(a-b)/(\ln a-\ln b)$).
+
+To obtain tensor-stable functional inequalities---most notably dimension-free complete modified logarithmic Sobolev inequalities (CMLSI) for quantum noise channels \cite{GaoJungeLaRacuente2020,Bardet2021,BrannanGaoJunge2022}---Wirth and Zhang \cite{WirthZhang2021,WirthZhang2023} and Brannan--Gao--Junge \cite{BrannanGaoJunge2022} introduced the \emph{complete} entropic curvature
+\[
+\kappa_{\theta}^{\cb}(\mathcal{L}) \;:=\; \inf_{m \ge 1} \kappa_{\theta}\!\big(\mathcal{L}\otimes \id_{M_m}\big),
+\]
+where $\id_{M_m}$ acts trivially on an $m$-dimensional matrix ancilla $M_m(\mathbb{C})$. In the absence of ancillas ($m=1$), $\kappa_{\EM}$ and $\kappa_{\BE}$ are famously incomparable: for the complete graph $K_n$ with unit weights, $\kappa_{\BE}(K_n)=\frac{n+2}{2}$ whereas $\kappa_{\EM}(K_n)\approx \frac{n}{2}+\frac{n}{2}$ (indeed $\kappa_{\EM}(K_2)=2=\kappa_{\BE}(K_2)$ while $\kappa_{\EM}(K_4)>\frac{5}{2}$ and for the $1$-qubit depolarizing channel $\kappa_{\CM}(\mathcal{L}_{\mathrm{dep},2})=4>3=\kappa_{\BE}(K_4)$ \cite{CarlenMaas2020,Eriksson2026Pauli}). Even more dramatically, on finite trees of degree $\ge 4$, $\kappa_{\BE}$ can be strictly negative while $\kappa_{\EM}$ remains strictly positive. While \emph{intertwining curvature} (the gradient-estimate condition $\mathrm{GE}(\kappa,\infty)$) was known to sit below both $\kappa_{\BE}$ and $\kappa_{\CM}^{\cb}$ \cite{WirthZhang2021,MunchWirthZhang2024}, no direct universal inequality between $\kappa_{\CM}^{\cb}$ and $\kappa_{\BE}$ was previously known.
+
+In this paper we uncover a simple, universal structural mechanism showing that \emph{a single qubit ancilla} ($m=2$) destroys the surplus of entropic curvature over Bakry--\'Emery curvature for every finite-dimensional tracial GNS-symmetric QMS and every boundary-linear operator mean.
+
+\subsection{Summary of Main Results}
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item \textbf{Universal One-Qubit Ancilla Collapse (Theorem~\ref{thm:collapse} \& Proposition~\ref{prop:m4-lift}).}
+  Let $(\mathcal{M},\tau)$ be any finite-dimensional tracial von Neumann algebra, $\mathcal{L}$ any GNS-symmetric Lindblad generator, and $\theta(a,b)=b\,f(a/b)$ any symmetric Kubo--Ando operator mean whose representing operator-monotone function $f$ satisfies $\lim_{x\to\infty}f(ax)/f(x)=a$ for all $a>0$ (regular variation of index $1$ at $+\infty$, class $\Clin$). Then
+  \[
+  \kappa_{\theta}^{\cb}(\mathcal{L}) \;\le\; \kappa_{\theta}\!\big(\mathcal{L}\otimes\id_{M_2}\big) \;\le\; \kappa_{\BE}^{\sa}(\mathcal{L}),
+  \]
+  and with a two-qubit ancilla $M_4=M_2\otimes M_2$,
+  \[
+  \kappa_{\theta}^{\cb}(\mathcal{L}) \;\le\; \kappa_{\theta}\!\big(\mathcal{L}\otimes\id_{M_4}\big) \;\le\; \kappa_{\BE}(\mathcal{L}), \qquad \kappa_{\theta}^{\cb}(\mathcal{L}) \;\le\; \kappa_{\BE}^{\cb}(\mathcal{L}).
+  \]
+  In particular, for every finite weighted graph $G=(V,w)$, $\kappa_{\theta}^{\cb}(G)\le\kappa_{\theta}(G\otimes\id_{M_2})\le\kappa_{\BE}(G)$, and complete entropic curvature positivity implies Bakry--\'Emery positivity. The class $\Clin$ includes the Carlen--Maas logarithmic mean $\theta_{\log}$, all Wigner--Yanase--Dyson means $\theta_{\WYD,\alpha}$ ($\alpha\in(0,1)$), all power means $L_p$ ($p>0$), and the identric mean, while excluding the geometric and harmonic means.
+
+  \item \textbf{Exact Complete Curvature of Complete Graphs, Depolarizing Channels, and $q$-Deformed Schemes (Theorems~\ref{thm:depolarizing-exact} \&~\ref{thm:q-schemes-exact}).}
+  Combining Theorem~\ref{thm:collapse} with the Dual Transference and Lieb--Bochner lower bounds of \cite{Eriksson2026Pauli} and the exact Bakry--\'Emery curvatures of \cite{Eriksson2026qSchemes} resolves Open Problem~8.1 of \cite{Eriksson2026Pauli}:
+  \begin{align*}
+  \kappa_{\CM}^{\cb}(K_n) &= \kappa_{\CM}\!\big(K_n\otimes\id_{M_2}\big) = \kappa_{\BE}(K_n) = \frac{n+2}{2} && (\forall\, n\ge 2),\\
+  \kappa_{\CM}^{\cb}(\mathcal{L}_{\mathrm{dep},d}) &= \kappa_{\CM}^{\cb}\!\big(\mathcal{L}_{1\text{-loc}}^{(d,n)}\big) = \frac{d^2+2}{2} = \left(\frac{1}{2}+\frac{1}{d^2}\right)\lambda_1 && (\forall\, d\ge 2,\; n\ge 1),\\
+  \kappa_{\CM}^{\cb}(\mathcal{L}_S) &= \kappa_{\CM}^{\cb}(G_S) = \kappa_{\CM}\!\big(G_S\otimes\id_{M_2}\big) = \kappa_{\BE}(G_S) = 2 + \frac{a_1(S)}{2} && (S\in\{\mathrm{Bil}_q,\mathrm{Alt}_q,\mathrm{Her}_{q^2}\}).
+  \end{align*}
+  In particular, for the $1$-qubit depolarizing channel ($d=2$), the prior interval $[3,\frac{10}{3}]$ of \cite{Eriksson2026Pauli} collapses to the exact value $\kappa_{\CM}^{\cb}(\mathcal{L}_{\mathrm{dep},2})=3$, strictly below the ancilla-free value $\kappa_{\CM}(\mathcal{L}_{\mathrm{dep},2})=4$, and the complete curvature of $K_n$ stabilizes already at ancilla dimension $m=2$. For anisotropic $1$-qubit Pauli semigroups $\mathcal{L}_w$, Theorem~\ref{thm:collapse} strictly improves the previous upper witness $\mu_{\min}(w)$ (e.g., at $w=(1,1,\frac{1}{2})$: $\frac{9-\sqrt{17}}{2}\approx 2.4384 < \frac{5}{2}$).
+
+  \item \textbf{Ancilla-Induced Entropic Curvature Sign-Flip on Trees (Theorem~\ref{thm:sign-flip}).}
+  On the minimal $3$-vertex weighted path $P_3(1,4)$ with edge weights $1$ and $4$, we give a completely float-free algebraic proof---with every polynomial positivity certificate formally verified in standalone Lean~4.36.0---that
+  \[
+  \kappa_{\EM}\!\big(P_3(1,4)\big) \;\ge\; \frac{1}{32} \;>\; 0 \;>\; -\frac{1}{2} \;=\; \kappa_{\BE}\!\big(P_3(1,4)\big) \;\ge\; \kappa_{\CM}\!\big(P_3(1,4)\otimes\id_{M_2}\big) \;\ge\; \kappa_{\CM}^{\cb}\!\big(P_3(1,4)\big).
+  \]
+  Thus attaching a single trivial qubit ancilla can flip strictly positive entropic Ricci curvature to strictly negative entropic Ricci curvature. Layer-4 numerical probes show the same sign-flip on the unweighted $5$-vertex and $6$-vertex star trees $K_{1,4}$ and $K_{1,5}$, where exact Bakry--\'Emery curvature is $\kappa_{\BE}(K_{1,m})=\frac{3-m}{2}$.
+\end{enumerate}
+
+\section{Preliminaries: Non-Commutative Entropic and Bakry--\'Emery Curvature}
+
+\subsection{Tracial GNS-Symmetric Quantum Markov Semigroups and Weighted Graphs}
+
+Let $(\mathcal{M},\tau)$ be a finite-dimensional von Neumann algebra equipped with a faithful tracial state $\tau$ (so $\mathcal{M}\cong\bigoplus_{\alpha} M_{d_\alpha}(\mathbb{C})$ with normalized tracial weights), and let $\mathcal{M}_{\sa}=\{X\in\mathcal{M}:X^*=X\}$ and $\mathcal{D}_+(\mathcal{M})=\{\rho\in\mathcal{M}:\rho>0,\;\tau(\rho)=1\}$. A \emph{quantum Markov semigroup} $(P_t)_{t\ge 0}=(e^{t\mathcal{L}})_{t\ge 0}$ on $(\mathcal{M},\tau)$ is \emph{tracial GNS-symmetric} if $\tau(X^*\mathcal{L}(Y))=\tau(\mathcal{L}(X)^*Y)$ for all $X,Y\in\mathcal{M}$. By the Alicki--Carlen--Maas structure theorem \cite{CarlenMaas2017}, every finite-dimensional tracial GNS-symmetric Lindblad generator admits a representation
+\begin{equation}\label{eq:lindblad-gen}
+\mathcal{L}(X) \;=\; \sum_{j=1}^r \Big(L_j^* X L_j - \frac{1}{2}\big\{L_j^* L_j,\, X\big\}\Big) \;=\; -\frac{1}{2}\sum_{j=1}^r \partial_j^*\partial_j(X),
+\end{equation}
+where $\{L_j\}_{j=1}^r \subset \mathcal{M}$ is an \emph{adjoint-closed} family equipped with an involution $j\mapsto j^*$ satisfying $L_{j^*}=L_j^*$, and the non-commutative derivations are $\partial_j(X):=[L_j,X]$ and $\partial_j^*(Y):=[L_j^*,Y]$ (note that $\tau(Y^*\partial_j(X))=\tau(\partial_j^*(Y)^*X)$ and $\mathcal{L}(I_{\mathcal{M}})=0$).
+
+\begin{example}[Weighted Graphs and Their Matrix-Ancilla Extensions]\label{ex:classical-graph}
+A finite undirected weighted graph $G=(V,w)$ with symmetric edge weights $w_{xy}=w_{yx}\ge 0$ ($w_{xx}=0$) embeds into \eqref{eq:lindblad-gen} via the commutative algebra $\mathcal{M}=\ell^\infty(V)\subset M_{|V|}(\mathbb{C})$ with normalized trace $\tau(f)=\frac{1}{|V|}\sum_{x\in V} f(x)$ and adjoint-paired jump operators $L_{xy}:=\sqrt{w_{xy}}\,|x\rangle\langle y|$ ($L_{xy}^*=L_{yx}$), which act on diagonal matrices $f=\sum_x f(x)|x\rangle\langle x|$ as the standard graph Laplacian
+\[
+(\mathcal{L}_G f)(x) \;=\; \sum_{y\in V} w_{xy}\big(f(y)-f(x)\big).
+\]
+For any ancilla dimension $m\ge 1$, the tensored semigroup $\mathcal{L}_G\otimes\id_{M_m}$ acts on $\mathcal{M}\otimes M_m(\mathbb{C})\cong M_m(\mathbb{C})^V$ (equipped with $\tau\otimes\tau_{M_m}$, where $\tau_{M_m}=\frac{1}{m}\Tr_{M_m}$) by the same vertex-wise formula $(\mathcal{L}_G\otimes\id_{M_m})(F)(x)=\sum_{y\in V} w_{xy}(F(y)-F(x))$ for $F:V\to M_m(\mathbb{C})$, with jump operators $L_{xy}\otimes I_{M_m}$ and derivations $\partial_{xy}(F)=\sqrt{w_{xy}}\,(F(y)-F(x))\,|x\rangle\langle y|$.
+\end{example}
+
+\subsection{Bakry--\'Emery Curvature}
+
+For any tracial GNS-symmetric generator $\mathcal{L}$ of the form \eqref{eq:lindblad-gen}, the \emph{carr\'e du champ} and \emph{iterated carr\'e du champ} bilinear forms are defined for $X,Y\in\mathcal{M}$ by
+\begin{align}
+\Gamma_{\mathcal{L}}(X,Y) &\;:=\; \frac{1}{2}\Big(\mathcal{L}(X^*Y) - \mathcal{L}(X)^* Y - X^*\mathcal{L}(Y)\Big) \;=\; \frac{1}{2}\sum_{j=1}^r \partial_j(X)^*\partial_j(Y),\label{eq:gamma}\\
+\Gamma_2^{(\mathcal{L})}(X,Y) &\;:=\; \frac{1}{2}\Big(\mathcal{L}\big(\Gamma_{\mathcal{L}}(X,Y)\big) - \Gamma_{\mathcal{L}}\big(\mathcal{L}(X),Y\big) - \Gamma_{\mathcal{L}}\big(X,\mathcal{L}(Y)\big)\Big).\label{eq:gamma2}
+\end{align}
+Identity \eqref{eq:gamma} follows immediately from expanding $\mathcal{L}(X^*Y)-\mathcal{L}(X)^*Y-X^*\mathcal{L}(Y)=\sum_j (L_j^*X^*YL_j - L_j^*X^*L_jY - X^*L_j^*YL_j + X^*L_j^*L_jY)=\sum_j [L_j,X]^*[L_j,Y]$.
+
+\begin{definition}[Bakry--\'Emery Curvatures]\label{def:be}
+The \emph{self-adjoint Bakry--\'Emery curvature} $\kappa_{\BE}^{\sa}(\mathcal{L})$ and \emph{full Bakry--\'Emery curvature} $\kappa_{\BE}(\mathcal{L})$ are the largest $\kappa\in\mathbb{R}$ such that
+\begin{equation}\label{eq:be-ineq}
+\Gamma_2^{(\mathcal{L})}(X,X) \;\ge\; \kappa\,\Gamma_{\mathcal{L}}(X,X)
+\end{equation}
+as positive semidefinite elements of $\mathcal{M}$ (equivalently, $\tau(\mu\,\Gamma_2^{(\mathcal{L})}(X,X))\ge \kappa\,\tau(\mu\,\Gamma_{\mathcal{L}}(X,X))$ for all $\mu\in\mathcal{D}_+(\mathcal{M})$) for all $X\in\mathcal{M}_{\sa}$ and for all $X\in\mathcal{M}$, respectively. The \emph{complete Bakry--\'Emery curvature} is $\kappa_{\BE}^{\cb}(\mathcal{L}):=\inf_{m\ge 1}\kappa_{\BE}(\mathcal{L}\otimes\id_{M_m})$.
+\end{definition}
+
+For a classical weighted graph $G=(V,w)$, writing $X=f+ig$ with $f,g:V\to\mathbb{R}$ splits $\Gamma_2(X,X)=\Gamma_2(f,f)+\Gamma_2(g,g)$ and $\Gamma(X,X)=\Gamma(f,f)+\Gamma(g,g)$, so $\kappa_{\BE}^{\sa}(G)=\kappa_{\BE}(G)$ coincides with the standard pointwise Bakry--\'Emery graph curvature $\kappa_{\BE}(G)$ of \cite{CushingLiuPeyerimhoff2017}.
+
+\subsection{Kubo--Ando Operator Means and Carlen--Maas Entropic Curvature}
+
+A \emph{symmetric Kubo--Ando operator mean} $\theta:(0,\infty)^2\to(0,\infty)$ is determined by an operator-monotone representing function $f:(0,\infty)\to(0,\infty)$ satisfying $f(1)=1$ and $x\,f(1/x)=f(x)$ via $\theta(a,b)=b\,f(a/b)$. Every such $\theta$ is $C^\infty$ on $(0,\infty)^2$, positively homogeneous of degree $1$, strictly positive, symmetric, and jointly concave in $(a,b)$. For $\rho\in\mathcal{D}_+(\mathcal{M})$ with spectral decomposition $\rho=\sum_{a=1}^s \lambda_a P_a$ ($\lambda_a>0$, distinct), the associated \emph{non-commutative multiplication operator} $\Lambda_\theta(\rho):\mathcal{M}\to\mathcal{M}$ is
+\[
+\Lambda_\theta(\rho)(Y) \;:=\; \theta(L_\rho, R_\rho)(Y) \;=\; \sum_{a,b=1}^s \theta(\lambda_a,\lambda_b)\, P_a Y P_b,
+\]
+where $L_\rho(Y)=\rho Y$ and $R_\rho(Y)=Y\rho$. Its Fr\'echet derivative along any $H\in\mathcal{M}_{\sa}$ is given by the Daleckii--Krein double operator integral (for $\rho$ with distinct eigenvalues $\lambda_a$, using the divided difference $\theta^{[1]}(\lambda_a,\lambda_c;\lambda_b):=\frac{\theta(\lambda_a,\lambda_b)-\theta(\lambda_c,\lambda_b)}{\lambda_a-\lambda_c}$ for $a\ne c$ and $\partial_1\theta(\lambda_a,\lambda_b)$ for $a=c$):
+\begin{equation}\label{eq:dk-frechet}
+\big(D\Lambda_\theta(\rho)[H]\big)(Y) \;=\; \sum_{a,b,c=1}^s \theta^{[1]}(\lambda_a,\lambda_c;\lambda_b)\, P_a H P_c Y P_b \;+\; \sum_{a,b,c=1}^s \theta^{[1]}(\lambda_b,\lambda_c;\lambda_a)\, P_a Y P_b H P_c.
+\end{equation}
+
+\begin{definition}[Carlen--Maas $\theta$-Entropic Curvature \cite{CarlenMaas2017,CarlenMaas2020,WirthZhang2021}]\label{def:cm}
+For $\rho\in\mathcal{D}_+(\mathcal{M})$ and $\Psi\in\mathcal{M}_{\sa}$, define the $\theta$-metric (action) form and Bochner (entropy-Hessian) form by
+\begin{align}
+\mathcal{A}_{\mathcal{L},\theta}(\rho,\Psi) &\;:=\; \frac{1}{2}\sum_{j=1}^r \tau\!\Big(\partial_j(\Psi)^*\,\Lambda_\theta(\rho)\big(\partial_j(\Psi)\big)\Big),\label{eq:action-form}\\
+\mathcal{B}_{\mathcal{L},\theta}(\rho,\Psi) &\;:=\; \frac{1}{4}\sum_{j=1}^r \tau\!\Big(\partial_j(-\mathcal{L}\Psi)^*\,\Lambda_\theta(\rho)\big(\partial_j\Psi\big) + \partial_j(\Psi)^*\,\Lambda_\theta(\rho)\big(\partial_j(-\mathcal{L}\Psi)\big)\Big)\nonumber\\
+&\qquad + \frac{1}{4}\sum_{j=1}^r \tau\!\Big(\partial_j(\Psi)^*\,\big(D\Lambda_\theta(\rho)[\mathcal{L}\rho]\big)\big(\partial_j\Psi\big)\Big).\label{eq:bochner-form}
+\end{align}
+The \emph{$\theta$-entropic Ricci curvature} $\kappa_{\theta}(\mathcal{L})$ is the largest $\kappa\in\mathbb{R}$ such that
+\begin{equation}\label{eq:cm-ineq}
+\mathcal{B}_{\mathcal{L},\theta}(\rho,\Psi) \;\ge\; \kappa\,\mathcal{A}_{\mathcal{L},\theta}(\rho,\Psi) \qquad \forall\, \rho\in\mathcal{D}_+(\mathcal{M}),\;\Psi\in\mathcal{M}_{\sa}.
+\end{equation}
+We write $\kappa_{\CM}(\mathcal{L}):=\kappa_{\theta_{\log}}(\mathcal{L})$ (and $\kappa_{\EM}(G):=\kappa_{\theta_{\log}}(\mathcal{L}_G)$ for a classical graph $G$), and define the \emph{complete $\theta$-entropic Ricci curvature} by $\kappa_{\theta}^{\cb}(\mathcal{L}):=\inf_{m\ge 1}\kappa_{\theta}(\mathcal{L}\otimes\id_{M_m})$.
+\end{definition}
+
+When $\mathcal{M}=\ell^\infty(V)$ (Example~\ref{ex:classical-graph}) and $m=1$, $\Lambda_\theta(\rho)$ multiplies the $(x,y)$ edge by $\theta(\rho_x,\rho_y)$, so \eqref{eq:action-form}--\eqref{eq:bochner-form} reduce directly to the classical Erbar--Maas forms \cite{ErbarMaas2012} (scaled by $1/|V|$):
+\begin{align}
+|V|\,\mathcal{A}_{G,\theta}(\rho,\psi) &= \frac{1}{2}\sum_{x,y\in V} w_{xy}\,\theta(\rho_x,\rho_y)(\psi_x-\psi_y)^2,\label{eq:em-action}\\
+|V|\,\mathcal{B}_{G,\theta}(\rho,\psi) &= \frac{1}{2}\sum_{x,y\in V} w_{xy}\,\theta(\rho_x,\rho_y)(\psi_x-\psi_y)\big((-\mathcal{L}_G\psi)_x-(-\mathcal{L}_G\psi)_y\big)\nonumber\\
+&\qquad + \frac{1}{2}\sum_{x,y\in V} w_{xy}\,\partial_1\theta(\rho_x,\rho_y)\,(\mathcal{L}_G\rho)_x\,(\psi_x-\psi_y)^2.\label{eq:em-bochner}
+\end{align}
+
+\subsection{The Boundary-Linear Class $\Clin$ of Operator Means}
+
+\begin{definition}[Boundary-Linear Operator Means $\Clin$]\label{def:clin}
+A symmetric Kubo--Ando operator mean $\theta(a,b)=b\,f(a/b)$ belongs to the \emph{boundary-linear class} $\Clin$ if its representing function $f$ is regularly varying of index $1$ at $+\infty$:
+\begin{equation}\label{eq:clin}
+\lim_{\varepsilon\to 0^+} \frac{\theta(a,\varepsilon)}{\theta(1,\varepsilon)} \;=\; \lim_{x\to+\infty}\frac{f(ax)}{f(x)} \;=\; a \qquad \forall\, a>0.
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Automatic Derivative Convergence and Examples in $\Clin$]\label{lem:clin-deriv}
+Let $\theta\in\Clin$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item For every $a>0$, the first partial derivative automatically satisfies
+  \begin{equation}\label{eq:deriv-auto}
+  \lim_{\varepsilon\to 0^+} \frac{\partial_1\theta(a,\varepsilon)}{\theta(1,\varepsilon)} \;=\; 1.
+  \end{equation}
+  \item The class $\Clin$ contains: (a) the Carlen--Maas logarithmic mean $\theta_{\log}(a,b)=\frac{a-b}{\ln a-\ln b}$; (b) all Wigner--Yanase--Dyson means $\theta_{\WYD,\alpha}(a,b)=\alpha(1-\alpha)\frac{(a-b)^2}{(a^\alpha-b^\alpha)(a^{1-\alpha}-b^{1-\alpha})}$ for $\alpha\in(0,1)$; (c) all power means $L_p(a,b)=(\frac{a^p+b^p}{2})^{1/p}$ for $p>0$ (including the arithmetic mean $p=1$); and (d) the identric mean $I(a,b)=e^{-1}(a^a/b^b)^{1/(a-b)}$. By contrast, the geometric mean $\theta_{\mathrm{geom}}(a,b)=\sqrt{ab}$ ($\lim=\sqrt{a}$) and the harmonic mean $\theta_{\mathrm{harm}}(a,b)=\frac{2ab}{a+b}$ ($\lim=1$) do not lie in $\Clin$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), fix $a>0$ and define $g_\varepsilon(t):=\theta(t,\varepsilon)/\theta(1,\varepsilon)$ for $t>0$. Since $\theta$ is a Kubo--Ando mean, each $g_\varepsilon$ is concave and $C^1$ on $(0,\infty)$. Hence for any $0<h<a$,
+\[
+\frac{g_\varepsilon(a+h)-g_\varepsilon(a)}{h} \;\le\; g_\varepsilon'(a) \;=\; \frac{\partial_1\theta(a,\varepsilon)}{\theta(1,\varepsilon)} \;\le\; \frac{g_\varepsilon(a)-g_\varepsilon(a-h)}{h}.
+\]
+Taking $\varepsilon\to 0^+$ and applying \eqref{eq:clin}, both outer difference quotients converge to $\frac{(a+h)-a}{h}=\frac{a-(a-h)}{h}=1$, yielding \eqref{eq:deriv-auto}.
+
+For (ii): for $\theta_{\log}$, $\frac{\theta_{\log}(a,\varepsilon)}{\theta_{\log}(1,\varepsilon)}=\frac{(a-\varepsilon)\ln(1/\varepsilon)}{(1-\varepsilon)(\ln a+\ln(1/\varepsilon))}=a\big(1-\frac{\ln a}{\ln(1/\varepsilon)}+O(\ln^{-2}(1/\varepsilon))\big)\to a$. For $\theta_{\WYD,\alpha}$, $\theta_{\WYD,\alpha}(a,0^+)=\alpha(1-\alpha)a>0$, so $\theta_{\WYD,\alpha}(a,\varepsilon)/\theta_{\WYD,\alpha}(1,\varepsilon)=a+O(\varepsilon^{\min(\alpha,1-\alpha)})\to a$. Similarly, $L_p(a,0^+)=2^{-1/p}a>0$ ($p>0$) and $I(a,0^+)=a/e>0$, whereas $\sqrt{a\varepsilon}/\sqrt{\varepsilon}=\sqrt{a}$ and $\frac{2a\varepsilon}{a+\varepsilon}/\frac{2\varepsilon}{1+\varepsilon}\to 1$.
+\end{proof}
+
+\section{Universal One-Qubit Ancilla Collapse}
+
+We now prove our main structural theorem: tensoring by a single qubit ancilla $M_2(\mathbb{C})$ collapses every boundary-linear non-commutative entropic curvature to at most the Bakry--\'Emery curvature.
+
+\begin{theorem}[Universal One-Qubit Ancilla Collapse]\label{thm:collapse}
+Let $(\mathcal{M},\tau)$ be a finite-dimensional tracial von Neumann algebra, let $\mathcal{L}$ be any tracial GNS-symmetric Lindblad generator \eqref{eq:lindblad-gen}, and let $\theta\in\Clin$. For any $\mu\in\mathcal{D}_+(\mathcal{M})$ and $\psi\in\mathcal{M}_{\sa}$, define the one-parameter family of strictly positive densities on $\mathcal{M}\otimes M_2(\mathbb{C})$ and off-diagonal self-adjoint observable by
+\begin{equation}\label{eq:ancilla-ansatz}
+\rho_\varepsilon \;:=\; \frac{2}{1+\varepsilon}\Big(\mu\otimes |0\rangle\langle 0| \;+\; \varepsilon I_{\mathcal{M}}\otimes |1\rangle\langle 1|\Big) \in \mathcal{D}_+\!\big(\mathcal{M}\otimes M_2(\mathbb{C})\big),
+\qquad
+\Psi \;:=\; \psi\otimes \sigma_x \in \big(\mathcal{M}\otimes M_2(\mathbb{C})\big)_{\sa},
+\end{equation}
+where $\sigma_x=|0\rangle\langle 1|+|1\rangle\langle 0|$. Then
+\begin{align}
+\lim_{\varepsilon\to 0^+} \frac{\mathcal{A}_{\mathcal{L}\otimes\id_{M_2},\theta}(\rho_\varepsilon,\Psi)}{\theta(1,\varepsilon)} &\;=\; 2\,\tau\!\big(\mu\,\Gamma_{\mathcal{L}}(\psi,\psi)\big),\label{eq:collapse-A}\\
+\lim_{\varepsilon\to 0^+} \frac{\mathcal{B}_{\mathcal{L}\otimes\id_{M_2},\theta}(\rho_\varepsilon,\Psi)}{\theta(1,\varepsilon)} &\;=\; 2\,\tau\!\big(\mu\,\Gamma_2^{(\mathcal{L})}(\psi,\psi)\big).\label{eq:collapse-B}
+\end{align}
+Consequently,
+\begin{equation}\label{eq:collapse-ineq}
+\kappa_{\theta}^{\cb}(\mathcal{L}) \;\le\; \kappa_{\theta}\!\big(\mathcal{L}\otimes\id_{M_2}\big) \;\le\; \kappa_{\BE}^{\sa}(\mathcal{L}).
+\end{equation}
+In particular, for every finite weighted graph $G=(V,w)$, $\kappa_{\theta}^{\cb}(G)\le\kappa_{\theta}(G\otimes\id_{M_2})\le\kappa_{\BE}(G)$, and $\kappa_{\theta}^{\cb}(G)>0$ implies $\kappa_{\BE}(G)>0$.
+\end{theorem}
+
+\begin{proof}
+Write the spectral decomposition of $\mu\in\mathcal{D}_+(\mathcal{M})$ as $\mu=\sum_{a=1}^s \lambda_a P_a$ with distinct eigenvalues $\lambda_a>0$ and spectral projections $P_a\in\mathcal{M}$ summing to $I_{\mathcal{M}}$. Set $c_\varepsilon:=\frac{2}{1+\varepsilon}$. Then the spectral decomposition of $\rho_\varepsilon$ in $\mathcal{M}\otimes M_2(\mathbb{C})$ has orthogonal blocks
+\[
+\rho_\varepsilon \;=\; \sum_{a=1}^s (c_\varepsilon\lambda_a)\, (P_a\otimes |0\rangle\langle 0|) \;+\; (c_\varepsilon\varepsilon)\,(I_{\mathcal{M}}\otimes |1\rangle\langle 1|).
+\]
+Because the jump operators of $\widetilde{\mathcal{L}}:=\mathcal{L}\otimes\id_{M_2}$ are $\widetilde{L}_j=L_j\otimes I_{M_2}$, the derivations act purely on the first tensor factor:
+\[
+\widetilde{\partial}_j(\Psi) \;=\; \partial_j(\psi)\otimes |0\rangle\langle 1| \;+\; \partial_j(\psi)\otimes |1\rangle\langle 0|,
+\qquad
+\widetilde{\partial}_j(-\widetilde{\mathcal{L}}\Psi) \;=\; \partial_j(-\mathcal{L}\psi)\otimes |0\rangle\langle 1| \;+\; \partial_j(-\mathcal{L}\psi)\otimes |1\rangle\langle 0|.
+\]
+\emph{Step 1 (Action form \eqref{eq:collapse-A}).}
+On the $|0\rangle\langle 1|$ ancilla block, left multiplication by $\rho_\varepsilon$ sees the eigenvalues $c_\varepsilon\lambda_a$ while right multiplication sees $c_\varepsilon\varepsilon$; on the $|1\rangle\langle 0|$ block the roles reverse. Using homogeneity and symmetry of $\theta$,
+\[
+\Lambda_\theta(\rho_\varepsilon)\!\big(\partial_j(\psi)\otimes |0\rangle\langle 1|\big) = c_\varepsilon\sum_{a=1}^s \theta(\lambda_a,\varepsilon)\,(P_a\partial_j(\psi))\otimes |0\rangle\langle 1|,
+\]
+\[
+\Lambda_\theta(\rho_\varepsilon)\!\big(\partial_j(\psi)\otimes |1\rangle\langle 0|\big) = c_\varepsilon\sum_{a=1}^s \theta(\lambda_a,\varepsilon)\,(\partial_j(\psi)P_a)\otimes |1\rangle\langle 0|.
+\]
+Taking the normalized trace $\widetilde{\tau}=\tau\otimes\frac{1}{2}\Tr_{M_2}$ against $\widetilde{\partial}_j(\Psi)^*$ and using orthogonality of $|0\rangle\langle 1|$ and $|1\rangle\langle 0|$,
+\[
+\frac{\mathcal{A}_{\widetilde{\mathcal{L}},\theta}(\rho_\varepsilon,\Psi)}{\theta(1,\varepsilon)}
+\;=\; \frac{c_\varepsilon}{4}\sum_{j=1}^r \sum_{a=1}^s \frac{\theta(\lambda_a,\varepsilon)}{\theta(1,\varepsilon)}
+\Big[\tau\!\big(\partial_j(\psi)^* P_a \partial_j(\psi)\big) + \tau\!\big(\partial_j(\psi)^* \partial_j(\psi) P_a\big)\Big].
+\]
+As $\varepsilon\to 0^+$, we have $c_\varepsilon\to 2$ and $\theta(\lambda_a,\varepsilon)/\theta(1,\varepsilon)\to\lambda_a$ by \eqref{eq:clin}, so $\sum_a \frac{\theta(\lambda_a,\varepsilon)}{\theta(1,\varepsilon)} P_a \to \mu$. Hence
+\[
+\lim_{\varepsilon\to 0^+}\frac{\mathcal{A}_{\widetilde{\mathcal{L}},\theta}(\rho_\varepsilon,\Psi)}{\theta(1,\varepsilon)}
+\;=\; \frac{1}{2}\sum_{j=1}^r \Big[\tau\!\big(\mu\,\partial_j(\psi)\partial_j(\psi)^*\big) + \tau\!\big(\mu\,\partial_j(\psi)^*\partial_j(\psi)\big)\Big].
+\]
+Since $\psi=\psi^*$ and $\{L_j\}$ is adjoint-closed under $j\mapsto j^*$, we have $\partial_{j^*}(\psi)=[L_j^*,\psi]=-[L_j,\psi]^*=-\partial_j(\psi)^*$, which implies $\sum_{j=1}^r \partial_j(\psi)\partial_j(\psi)^* = \sum_{j=1}^r \partial_j(\psi)^*\partial_j(\psi) = 2\Gamma_{\mathcal{L}}(\psi,\psi)$ by \eqref{eq:gamma}. Therefore the right-hand side equals $2\,\tau(\mu\,\Gamma_{\mathcal{L}}(\psi,\psi))$, proving \eqref{eq:collapse-A}.
+
+\medskip
+\emph{Step 2 (Bochner form \eqref{eq:collapse-B}).}
+Split $\mathcal{B}_{\widetilde{\mathcal{L}},\theta}(\rho_\varepsilon,\Psi)=\mathcal{B}^{(1)}_\varepsilon+\mathcal{B}^{(2)}_\varepsilon$ according to the two lines of \eqref{eq:bochner-form}. For the first term, replacing one factor of $\partial_j(\psi)$ by $\partial_j(-\mathcal{L}\psi)$ in Step~1 and noting that $-\mathcal{L}\psi\in\mathcal{M}_{\sa}$ obeys the same adjoint pairing $\partial_{j^*}(-\mathcal{L}\psi)=-\partial_j(-\mathcal{L}\psi)^*$ yields
+\begin{align*}
+\lim_{\varepsilon\to 0^+} \frac{\mathcal{B}^{(1)}_\varepsilon}{\theta(1,\varepsilon)}
+&\;=\; \frac{1}{2}\sum_{j=1}^r \Big[\tau\!\big(\mu\,\partial_j(-\mathcal{L}\psi)^*\partial_j(\psi)\big) + \tau\!\big(\mu\,\partial_j(\psi)^*\partial_j(-\mathcal{L}\psi)\big)\Big]\\
+&\;=\; -\tau\!\Big(\mu\big(\Gamma_{\mathcal{L}}(\mathcal{L}\psi,\psi) + \Gamma_{\mathcal{L}}(\psi,\mathcal{L}\psi)\big)\Big).
+\end{align*}
+For the second term $\mathcal{B}^{(2)}_\varepsilon$, the decisive simplification is \emph{unitality}: because $\mathcal{L}(I_{\mathcal{M}})=0$,
+\[
+\widetilde{\mathcal{L}}(\rho_\varepsilon) \;=\; c_\varepsilon\,(\mathcal{L}\mu)\otimes |0\rangle\langle 0| \;+\; 0\otimes |1\rangle\langle 1|.
+\]
+In the Daleckii--Krein formula \eqref{eq:dk-frechet} evaluated on the $|0\rangle\langle 1|$ block, the perturbation $\widetilde{\mathcal{L}}(\rho_\varepsilon)$ vanishes identically on the right spectral subspace $I_{\mathcal{M}}\otimes |1\rangle\langle 1|$, so the entire second sum in \eqref{eq:dk-frechet} (which carries the singular derivative $\partial_2\theta(\lambda_a,\varepsilon)$) is \emph{identically zero}. Only the first sum survives:
+\[
+\big(D\Lambda_\theta(\rho_\varepsilon)[\widetilde{\mathcal{L}}\rho_\varepsilon]\big)\big(\partial_j(\psi)\otimes |0\rangle\langle 1|\big)
+\;=\; c_\varepsilon \sum_{a,c=1}^s \theta^{[1]}(\lambda_a,\lambda_c;\varepsilon)\, \big(P_a (\mathcal{L}\mu) P_c\,\partial_j(\psi)\big)\otimes |0\rangle\langle 1|,
+\]
+where by degree-$1$ homogeneity of $\theta$, the scale factor $c_\varepsilon$ cancels inside $\theta^{[1]}(c_\varepsilon\lambda_a,c_\varepsilon\lambda_c;c_\varepsilon\varepsilon)=\theta^{[1]}(\lambda_a,\lambda_c;\varepsilon)$ while leaving one factor $c_\varepsilon$ from $\widetilde{\mathcal{L}}\rho_\varepsilon$. Symmetrically, on the $|1\rangle\langle 0|$ block only the right-perturbation sum survives, giving
+\[
+\big(D\Lambda_\theta(\rho_\varepsilon)[\widetilde{\mathcal{L}}\rho_\varepsilon]\big)\big(\partial_j(\psi)\otimes |1\rangle\langle 0|\big)
+\;=\; c_\varepsilon \sum_{a,c=1}^s \theta^{[1]}(\lambda_a,\lambda_c;\varepsilon)\, \big(\partial_j(\psi)\,P_a (\mathcal{L}\mu) P_c\big)\otimes |1\rangle\langle 0|.
+\]
+Now divide by $\theta(1,\varepsilon)$ and let $\varepsilon\to 0^+$:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item For $a\ne c$, \eqref{eq:clin} gives $\frac{\theta^{[1]}(\lambda_a,\lambda_c;\varepsilon)}{\theta(1,\varepsilon)} = \frac{\theta(\lambda_a,\varepsilon)/\theta(1,\varepsilon)-\theta(\lambda_c,\varepsilon)/\theta(1,\varepsilon)}{\lambda_a-\lambda_c} \to \frac{\lambda_a-\lambda_c}{\lambda_a-\lambda_c} = 1$.
+  \item For $a=c$, Lemma~\ref{lem:clin-deriv}(i) gives $\frac{\theta^{[1]}(\lambda_a,\lambda_a;\varepsilon)}{\theta(1,\varepsilon)} = \frac{\partial_1\theta(\lambda_a,\varepsilon)}{\theta(1,\varepsilon)} \to 1$.
+\end{itemize}
+Because $\sum_{a,c} P_a (\mathcal{L}\mu) P_c = \mathcal{L}\mu$, the entire divided-difference operator converges to multiplication by $2(\mathcal{L}\mu)$! Plugging into $\mathcal{B}^{(2)}_\varepsilon$ with $\widetilde{\tau}=\tau\otimes\frac{1}{2}\Tr_{M_2}$,
+\begin{align*}
+\lim_{\varepsilon\to 0^+}\frac{\mathcal{B}^{(2)}_\varepsilon}{\theta(1,\varepsilon)}
+&\;=\; \frac{2}{8}\sum_{j=1}^r \Big[\tau\!\big((\mathcal{L}\mu)\,\partial_j(\psi)\partial_j(\psi)^*\big) + \tau\!\big((\mathcal{L}\mu)\,\partial_j(\psi)^*\partial_j(\psi)\big)\Big]\\
+&\;=\; \tau\!\big((\mathcal{L}\mu)\,\Gamma_{\mathcal{L}}(\psi,\psi)\big) \;=\; \tau\!\big(\mu\,\mathcal{L}\Gamma_{\mathcal{L}}(\psi,\psi)\big),
+\end{align*}
+where the last step uses tracial GNS symmetry of $\mathcal{L}$. Adding $\lim(\mathcal{B}^{(1)}_\varepsilon+\mathcal{B}^{(2)}_\varepsilon)/\theta(1,\varepsilon)$ gives
+\[
+\tau\!\Big(\mu\big(\mathcal{L}\Gamma_{\mathcal{L}}(\psi,\psi)-\Gamma_{\mathcal{L}}(\mathcal{L}\psi,\psi)-\Gamma_{\mathcal{L}}(\psi,\mathcal{L}\psi)\big)\Big) \;=\; 2\,\tau\!\big(\mu\,\Gamma_2^{(\mathcal{L})}(\psi,\psi)\big),
+\]
+proving \eqref{eq:collapse-B}.
+
+\medskip
+\emph{Step 3 (Curvature bound \eqref{eq:collapse-ineq}).}
+Let $\kappa:=\kappa_{\theta}(\mathcal{L}\otimes\id_{M_2})$. For every $\mu\in\mathcal{D}_+(\mathcal{M})$, $\psi\in\mathcal{M}_{\sa}$, and $\varepsilon>0$, inequality \eqref{eq:cm-ineq} yields $\mathcal{B}_{\widetilde{\mathcal{L}},\theta}(\rho_\varepsilon,\Psi)/\theta(1,\varepsilon) \ge \kappa\,\mathcal{A}_{\widetilde{\mathcal{L}},\theta}(\rho_\varepsilon,\Psi)/\theta(1,\varepsilon)$. Letting $\varepsilon\to 0^+$ via \eqref{eq:collapse-A}--\eqref{eq:collapse-B} and dividing by $2$ gives
+\[
+\tau\!\big(\mu\,\Gamma_2^{(\mathcal{L})}(\psi,\psi)\big) \;\ge\; \kappa\,\tau\!\big(\mu\,\Gamma_{\mathcal{L}}(\psi,\psi)\big) \qquad \forall\,\mu\in\mathcal{D}_+(\mathcal{M}),\;\psi\in\mathcal{M}_{\sa}.
+\]
+(Note that this holds without any non-degeneracy assumption on $\Gamma_{\mathcal{L}}(\psi,\psi)$; in particular, if $\Gamma_{\mathcal{L}}(\psi,\psi)=0$ then $\partial_j(\psi)=0$ for all $j$, so $\mathcal{L}(\psi)=0$ and both sides vanish identically.) Hence $\Gamma_2^{(\mathcal{L})}(\psi,\psi)\ge\kappa\,\Gamma_{\mathcal{L}}(\psi,\psi)$ for all $\psi\in\mathcal{M}_{\sa}$, i.e., $\kappa\le\kappa_{\BE}^{\sa}(\mathcal{L})$.
+\end{proof}
+
+\begin{proposition}[Two-Qubit Self-Adjoint Dilation for Non-Self-Adjoint Observables]\label{prop:m4-lift}
+Under the hypotheses of Theorem~\ref{thm:collapse},
+\begin{equation}\label{eq:m4-collapse}
+\kappa_{\theta}\!\big(\mathcal{L}\otimes\id_{M_4}\big) \;\le\; \kappa_{\BE}^{\sa}\!\big(\mathcal{L}\otimes\id_{M_2}\big) \;\le\; \kappa_{\BE}(\mathcal{L}),
+\qquad\text{and}\qquad
+\kappa_{\theta}^{\cb}(\mathcal{L}) \;\le\; \kappa_{\BE}^{\cb}(\mathcal{L}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Applying Theorem~\ref{thm:collapse} to $\mathcal{L}\otimes\id_{M_2}$ (with $M_2\otimes M_2\cong M_4$) gives the first inequality $\kappa_{\theta}(\mathcal{L}\otimes\id_{M_4})\le\kappa_{\BE}^{\sa}(\mathcal{L}\otimes\id_{M_2})$. For the second, let $X\in\mathcal{M}$ be an arbitrary (not necessarily self-adjoint) observable and $\mu\in\mathcal{D}_+(\mathcal{M})$. Define the self-adjoint dilation $\widetilde{\psi}:=X\otimes|0\rangle\langle 1|+X^*\otimes|1\rangle\langle 0|\in(\mathcal{M}\otimes M_2)_{\sa}$ and, for $\delta>0$, the strictly positive density $\widetilde{\mu}_\delta:=\frac{2}{1+\delta}(\mu\otimes|1\rangle\langle 1|+\delta I_{\mathcal{M}}\otimes|0\rangle\langle 0|)\in\mathcal{D}_+(\mathcal{M}\otimes M_2)$. Direct block multiplication gives $\widetilde{\psi}^*\widetilde{\psi}=(X^*X)\otimes|1\rangle\langle 1|+(XX^*)\otimes|0\rangle\langle 0|$ and $\mathcal{L}_2(\widetilde{\psi})=\mathcal{L}(X)\otimes|0\rangle\langle 1|+\mathcal{L}(X^*)\otimes|1\rangle\langle 0|$, hence
+\begin{align*}
+\Gamma_{\mathcal{L}\otimes\id_{M_2}}(\widetilde{\psi},\widetilde{\psi}) &= \Gamma_{\mathcal{L}}(X,X)\otimes |1\rangle\langle 1| + \Gamma_{\mathcal{L}}(X^*,X^*)\otimes |0\rangle\langle 0|,\\
+\Gamma_2^{(\mathcal{L}\otimes\id_{M_2})}(\widetilde{\psi},\widetilde{\psi}) &= \Gamma_2^{(\mathcal{L})}(X,X)\otimes |1\rangle\langle 1| + \Gamma_2^{(\mathcal{L})}(X^*,X^*)\otimes |0\rangle\langle 0|.
+\end{align*}
+Pairing with $\widetilde{\mu}_\delta$ yields $\tau(\mu\,\Gamma_2^{(\mathcal{L})}(X,X))+\delta\,\tau(\Gamma_2^{(\mathcal{L})}(X^*,X^*))\ge \kappa_{\BE}^{\sa}(\mathcal{L}\otimes\id_{M_2})\big[\tau(\mu\,\Gamma_{\mathcal{L}}(X,X))+\delta\,\tau(\Gamma_{\mathcal{L}}(X^*,X^*))\big]$ for every $\delta>0$. Letting $\delta\to 0^+$ proves $\Gamma_2^{(\mathcal{L})}(X,X)\ge\kappa_{\BE}^{\sa}(\mathcal{L}\otimes\id_{M_2})\,\Gamma_{\mathcal{L}}(X,X)$ for all $X\in\mathcal{M}$, so $\kappa_{\BE}^{\sa}(\mathcal{L}\otimes\id_{M_2})\le\kappa_{\BE}(\mathcal{L})$. Replacing $\mathcal{L}$ by $\mathcal{L}\otimes\id_{M_k}$ and taking the infimum over $k\ge 1$ yields $\kappa_{\theta}^{\cb}(\mathcal{L})\le\kappa_{\BE}^{\cb}(\mathcal{L})$.
+\end{proof}
+
+\begin{remark}[Convergence Rates and Non-Abelian Verification]\label{rem:rates}
+Theorem~\ref{thm:collapse} reveals a striking quantitative difference inside $\Clin$: for the logarithmic mean $\theta_{\log}$, the boundary ratio $\theta_{\log}(\lambda_a,\varepsilon)/\theta_{\log}(1,\varepsilon)=\lambda_a(1-\frac{\ln\lambda_a}{\ln(1/\varepsilon)}+O(\ln^{-2}(1/\varepsilon)))$ converges at the slow logarithmic rate $O(1/\ln(1/\varepsilon))$, whereas for Wigner--Yanase--Dyson means $\theta_{\WYD,\alpha}$ ($\alpha\in(0,1)$) it converges polynomially at rate $O(\varepsilon^{\min(\alpha,1-\alpha)})$. Layer-4 diagnostics on a random non-abelian, non-unitary GNS-symmetric Lindblad generator on $M_3(\mathbb{C})$ confirm both scalings to six significant digits (Figure~\ref{fig:depolarizing-convergence}(b)).
+\end{remark}
+
+\section{Exact Complete Curvature of Complete Graphs, Depolarizing Channels, and $q$-Deformed Schemes}
+
+We now combine Theorem~\ref{thm:collapse} with the Dual Transference and Lieb--Bochner machinery of \cite{Eriksson2026Pauli} and the exact Bakry--\'Emery formulas of \cite{Eriksson2026qSchemes} to determine the exact complete Carlen--Maas curvature across four canonical families, completely resolving Open Problem~8.1 of \cite{Eriksson2026Pauli}.
+
+Recall that for the $d$-dimensional depolarizing generator $\mathcal{L}_{\mathrm{dep},d}(X)=\sum_{(a,b)\in\mathbb{Z}_d^2\setminus\{(0,0)\}} (W_{a,b}^* X W_{a,b} - X)$ (with discrete Weyl--Heisenberg unitaries $W_{a,b}$ on $\mathbb{C}^d$, spectral gap $\lambda_1=d^2$, and classical dual Cayley graph $K_{d^2}$), and its $n$-qudit unit-weight $1$-local extension $\mathcal{L}_{1\text{-loc}}^{(d,n)}=\sum_{i=1}^n \id^{\otimes(i-1)}\otimes \mathcal{L}_{\mathrm{dep},d}\otimes\id^{\otimes(n-i)}$, Dual Transference \cite[Theorem~3.1]{Eriksson2026Pauli} gives $\kappa_{\CM}^{\cb}(\mathcal{L}_{\mathrm{dep},d})=\kappa_{\CM}^{\cb}(K_{d^2})$.
+
+\begin{theorem}[Exact Complete Curvature of $K_n$, Depolarizing Channels, and $1$-Local Noise]\label{thm:depolarizing-exact}
+For every integer $n\ge 2$ and every integer $d\ge 2$:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item For the unit-weight complete graph $K_n$,
+  \[
+  \kappa_{\CM}^{\cb}(K_n) \;=\; \kappa_{\CM}\!\big(K_n\otimes\id_{M_2}\big) \;=\; \kappa_{\BE}(K_n) \;=\; \frac{n+2}{2}.
+  \]
+  In particular, the complete entropic curvature of $K_n$ stabilizes already at ancilla dimension $m=2$.
+  \item For the $d$-dimensional depolarizing semigroup $\mathcal{L}_{\mathrm{dep},d}$ (spectral gap $\lambda_1=d^2$) and the $n$-qudit $1$-local depolarizing semigroup $\mathcal{L}_{1\text{-loc}}^{(d,n)}$ ($n\ge 1$),
+  \[
+  \kappa_{\CM}^{\cb}(\mathcal{L}_{\mathrm{dep},d}) \;=\; \kappa_{\CM}^{\cb}\!\big(\mathcal{L}_{1\text{-loc}}^{(d,n)}\big) \;=\; \frac{d^2+2}{2} \;=\; \left(\frac{1}{2}+\frac{1}{d^2}\right)\lambda_1.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), the Bakry--\'Emery curvature of $K_n$ is $\kappa_{\BE}(K_n)=\frac{n+2}{2}$ (e.g., \cite{CushingLiuPeyerimhoff2017}; in our normalization, $2\Gamma(f)(0)=\sum_{i=1}^{n-1}f_i^2$ and $4\Gamma_2(f)(0)=(n+2)\sum_{i=1}^{n-1}f_i^2 + (\sum_{i=1}^{n-1}f_i)^2$ for $f_0=0$). Theorem~\ref{thm:collapse} immediately gives $\kappa_{\CM}^{\cb}(K_n)\le\kappa_{\CM}(K_n\otimes\id_{M_2})\le\frac{n+2}{2}$. On the other hand, $K_n$ is a Cayley graph on $\mathbb{Z}_n$ with generating set $S=\mathbb{Z}_n\setminus\{0\}$ having $a_1(S)=|S\cap(s+S)|=n-2$ triangles per edge, and every pair $s\ne t\in S$ satisfies $s-t\in S$. By the Lieb--Bochner lower bound \cite[Theorem~5.1]{Eriksson2026Pauli} (cf.\ \cite[Theorem~4.7]{WirthZhang2023} for the $K_n$ intertwining bound $\frac{n+2}{2}$), $\kappa_{\CM}^{\cb}(K_n)\ge 2+\frac{a_1(S)}{2}=2+\frac{n-2}{2}=\frac{n+2}{2}$. Both bounds pinch to exact $\frac{n+2}{2}$.
+
+For (ii), Dual Transference \cite[Theorem~3.1]{Eriksson2026Pauli} equates $\kappa_{\CM}^{\cb}(\mathcal{L}_{\mathrm{dep},d})=\kappa_{\CM}^{\cb}(K_{d^2})$, which equals $\frac{d^2+2}{2}$ by (i). Finally, tensorization of complete entropic curvature \cite{WirthZhang2021,BrannanGaoJunge2022} yields $\kappa_{\CM}^{\cb}(\mathcal{L}_{1\text{-loc}}^{(d,n)})=\kappa_{\CM}^{\cb}(\mathcal{L}_{\mathrm{dep},d})=\frac{d^2+2}{2}$ for all $n\ge 1$.
+\end{proof}
+
+At $d=2$, Theorem~\ref{thm:depolarizing-exact}(ii) closes the open interval $[3,\frac{10}{3}]$ of \cite{Eriksson2026Pauli} to the exact constant $\kappa_{\CM}^{\cb}(\mathcal{L}_{\mathrm{dep},2})=3$, establishing an exact ancilla curvature drop of $4\to 3$ (a $25\%$ reduction) from $\kappa_{\CM}(\mathcal{L}_{\mathrm{dep},2})=4$ \cite{CarlenMaas2020} to $\kappa_{\CM}^{\cb}(\mathcal{L}_{\mathrm{dep},2})=3$.
+
+\begin{theorem}[$q$-Deformed Additive Schemes and Anisotropic Pauli Bounds]\label{thm:q-schemes-exact}
+\mbox{}
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item Let $G_S$ be the distance-$1$ Cayley graph of any of the three classical additive $q$-deformed association schemes: bilinear forms $\mathrm{Bil}_q(d,e)$ ($d,e\ge 2$), alternating forms $\mathrm{Alt}_q(n)$ ($n\ge 4$), or Hermitian forms $\mathrm{Her}_{q^2}(n)$ ($n\ge 2$), over any prime power $q\ge 2$, and let $\mathcal{L}_S$ be the corresponding symplectic Weyl--Heisenberg QMS on $M_{p^N}(\mathbb{C})$ (when the underlying additive group has order $p^{2N}$). Then
+  \[
+  \kappa_{\CM}^{\cb}(\mathcal{L}_S) \;=\; \kappa_{\CM}^{\cb}(G_S) \;=\; \kappa_{\CM}\!\big(G_S\otimes\id_{M_2}\big) \;=\; \kappa_{\BE}(G_S) \;=\; 2 + \frac{a_1(S)}{2}.
+  \]
+  \item Let $\mathcal{L}_w(X)=\sum_{\alpha=1}^3 w_\alpha(\sigma_\alpha X\sigma_\alpha - X)$ be an anisotropic $1$-qubit Pauli semigroup with weights $w_1\ge w_2\ge w_3>0$ and dual Cayley graph $G_w$ on $\mathbb{Z}_2^2$. Let $A_{\BE}(w)$ be the $3\times 3$ Bakry--\'Emery operator on $N_1(0)=\{1,2,3\}$ given by
+  \[
+  A_{\BE}(w) \;=\;
+  \begin{pmatrix}
+  2w_1+w_2+w_3+\frac{w_2w_3}{w_1} & w_2-w_3-\frac{w_2w_3}{w_1} & -w_2+w_3-\frac{w_2w_3}{w_1}\\
+  w_1-w_3-\frac{w_1w_3}{w_2} & w_1+2w_2+w_3+\frac{w_1w_3}{w_2} & -w_1+w_3-\frac{w_1w_3}{w_2}\\
+  w_1-w_2-\frac{w_1w_2}{w_3} & -w_1+w_2-\frac{w_1w_2}{w_3} & w_1+w_2+2w_3+\frac{w_1w_2}{w_3}
+  \end{pmatrix}.
+  \]
+  Then $\kappa_{\CM}^{\cb}(\mathcal{L}_w)\le\min\big(2(w_2+w_3),\,\lambda_{\min}(A_{\BE}(w))\big)$. At $w=(1,1,\frac{1}{2})$, this yields
+  \[
+  \kappa_{\CM}^{\cb}\!\big(\mathcal{L}_{(1,1,1/2)}\big) \;\le\; \frac{9-\sqrt{17}}{2} \;\approx\; 2.4384 \;<\; \frac{5}{2} \;=\; \mu_{\min}\!\big(1,1,\tfrac{1}{2}\big),
+  \]
+  strictly improving the single-parameter witness $\mu_{\min}(w)$ of \cite[Theorem~4.1]{Eriksson2026Pauli}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), \cite[Theorem~6.2]{Eriksson2026Pauli} proves the lower bound $\kappa_{\CM}^{\cb}(G_S)\ge 2+\frac{a_1(S)}{2}$ (and $\kappa_{\CM}^{\cb}(\mathcal{L}_S)=\kappa_{\CM}^{\cb}(G_S)$ by Dual Transference), while \cite{Eriksson2026qSchemes} proves the exact Bakry--\'Emery curvature $\kappa_{\BE}(G_S)=2+\frac{a_1(S)}{2}$. Theorem~\ref{thm:collapse} supplies the matching upper bound $\kappa_{\CM}^{\cb}(G_S)\le\kappa_{\CM}(G_S\otimes\id_{M_2})\le\kappa_{\BE}(G_S)=2+\frac{a_1(S)}{2}$, closing all inequalities to exact equalities.
+
+For (ii), Dual Transference \cite[Theorem~3.1]{Eriksson2026Pauli} gives $\kappa_{\CM}^{\cb}(\mathcal{L}_w)=\kappa_{\CM}^{\cb}(G_w)$, the spectral-gap bound gives $\kappa_{\CM}^{\cb}(G_w)\le\lambda_1(G_w)=2(w_2+w_3)$, and Theorem~\ref{thm:collapse} gives $\kappa_{\CM}^{\cb}(G_w)\le\kappa_{\BE}(G_w)=\lambda_{\min}(A_{\BE}(w))$. Computing $A_{\BE}(w)=M_{\Gamma}^{-1}M_{\Gamma_2}$ on $f=(0,u_1,u_2,u_3)$ directly yields the displayed $3\times 3$ matrix (verified symbolically in Layer~2). Substituting $w=(1,1,\frac{1}{2})$ yields eigenvalues $\{4,\frac{9\pm\sqrt{17}}{2}\}$, whose minimum $\frac{9-\sqrt{17}}{2}$ satisfies $\frac{9-\sqrt{17}}{2}<\frac{5}{2}$ because $4^2=16<17$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=ax1,
+  width=0.45\textwidth,
+  height=5.6cm,
+  xlabel={Hilbert space dimension $d$},
+  ylabel={Normalized curvature $\kappa / \lambda_1$},
+  xmin=1.7, xmax=8.3,
+  ymin=0.47, ymax=1.10,
+  xtick={2,3,4,5,6,7,8},
+  grid=both,
+  grid style={gray!20},
+  legend style={at={(0.98,0.98)}, anchor=north east, font=\scriptsize, fill=white, fill opacity=0.92},
+  title={\small (a) Depolarizing Channel $\mathcal{L}_{\mathrm{dep},d}$},
+  title style={yshift=-2pt}
+]
+\addplot[color=red!75!black, dashed, thick, mark=triangle*, mark size=2pt] coordinates {
+  (2, 0.83333) (3, 0.75000) (4, 0.70000) (5, 0.66667) (6, 0.64286) (7, 0.62500) (8, 0.61111)
+};
+\addlegendentry{Prior upper $\frac{1}{2}+\frac{1}{d+1}$ \cite{Eriksson2026Pauli}}
+
+\addplot[color=blue!75!black, solid, very thick, mark=*, mark size=2pt] coordinates {
+  (2, 0.75000) (3, 0.61111) (4, 0.56250) (5, 0.54000) (6, 0.52778) (7, 0.52041) (8, 0.51563)
+};
+\addlegendentry{Exact $\kappa_{\CM}^{\cb}/\lambda_1 = \frac{1}{2}+\frac{1}{d^2}$}
+
+\addplot[only marks, mark=diamond*, mark size=3.2pt, color=orange!85!black] coordinates {
+  (2, 1.00000)
+};
+\addlegendentry{No-ancilla $\kappa_{\CM}(\mathcal{L}_{\mathrm{dep},2})/\lambda_1 = 1$}
+
+\addplot[forget plot, color=gray!70, dotted, thick] coordinates {(1.7, 0.5) (8.3, 0.5)};
+\node[font=\tiny, anchor=north, text=gray!60!black] at (axis cs:5.0,0.498) {asymptote $1/2$};
+\end{axis}
+
+\begin{axis}[
+  at={(ax1.east)},
+  anchor=west,
+  xshift=1.55cm,
+  width=0.45\textwidth,
+  height=5.6cm,
+  xmode=log,
+  ymode=log,
+  x dir=reverse,
+  xlabel={Ancilla boundary parameter $\varepsilon$},
+  ylabel={Relative curvature-ratio error},
+  xmin=1e-10, xmax=1e-1,
+  ymin=1e-6, ymax=2e-1,
+  grid=both,
+  grid style={gray!20},
+  legend pos=south west,
+  legend style={font=\scriptsize, fill=white, fill opacity=0.92},
+  title={\small (b) Non-Abelian $M_3(\mathbb{C})$ $M_2$-Collapse},
+  title style={yshift=-2pt}
+]
+\addplot[color=blue!75!black, thick, mark=*, mark size=2pt] coordinates {
+  (1e-1, 5.934e-2) (1e-2, 4.650e-2) (1e-3, 3.610e-2) (1e-4, 2.887e-2)
+  (1e-6, 2.028e-2) (1e-8, 1.555e-2) (1e-10, 1.260e-2)
+};
+\addlegendentry{$\theta_{\log}$: $O(1/\ln(1/\varepsilon))$}
+
+\addplot[color=green!55!black, thick, mark=square*, mark size=2pt] coordinates {
+  (1e-1, 3.500e-2) (1e-2, 1.584e-2) (1e-3, 5.669e-3) (1e-4, 1.866e-3)
+  (1e-6, 1.898e-4) (1e-8, 1.901e-5) (1e-10, 1.901e-6)
+};
+\addlegendentry{$\theta_{\WYD,1/2}$: $O(\varepsilon^{1/2})$}
+
+\addplot[forget plot, color=green!55!black, dashed, thin] coordinates {
+  (1e-3, 6.0e-3) (1e-10, 1.90e-6)
+};
+\end{axis}
+\end{tikzpicture}
+\caption{(a) Exact complete Carlen--Maas curvature of the $d$-dimensional depolarizing channel $\mathcal{L}_{\mathrm{dep},d}$ from Theorem~\ref{thm:depolarizing-exact} ($\kappa_{\CM}^{\cb}/\lambda_1=\frac{1}{2}+\frac{1}{d^2}$), closing the prior gap below $\frac{1}{2}+\frac{1}{d+1}$ \cite{Eriksson2026Pauli} and exhibiting the exact $4\to 3$ ancilla drop at $d=2$. (b) Layer-4 convergence verification of Theorem~\ref{thm:collapse} on a random non-abelian non-unitary Lindblad generator on $M_3(\mathbb{C})$: logarithmic mean $\theta_{\log}$ converges as $O(1/\ln(1/\varepsilon))$, whereas $\theta_{\WYD,1/2}$ converges polynomially as $O(\varepsilon^{1/2})$.}
+\label{fig:depolarizing-convergence}
+\end{figure}
+
+\section{Ancilla-Induced Entropic Curvature Sign-Flip on Trees}
+
+We now demonstrate the most dramatic qualitative consequence of Theorem~\ref{thm:collapse}: tensoring a classical Markov chain with a single trivial qubit ancilla can flip \emph{strictly positive} entropic Ricci curvature to \emph{strictly negative} entropic Ricci curvature.
+
+Let $P_3(1,w)$ ($w>0$) denote the $3$-vertex weighted path on $V=\{0,1,2\}$ with edge weights $w_{01}=1$ and $w_{12}=w$.
+
+\begin{theorem}[Ancilla-Induced Entropic Curvature Sign-Flip on $P_3(1,4)$]\label{thm:sign-flip}
+For the $3$-vertex weighted tree $P_3(1,4)$, the classical Erbar--Maas entropic curvature, Bakry--\'Emery curvature, one-qubit ancilla Carlen--Maas curvature, and complete Carlen--Maas curvature satisfy the strict sign-flip chain
+\begin{equation}\label{eq:sign-flip-chain}
+\kappa_{\EM}\!\big(P_3(1,4)\big) \;\ge\; \frac{1}{32} \;>\; 0 \;>\; -\frac{1}{2} \;=\; \kappa_{\BE}\!\big(P_3(1,4)\big) \;\ge\; \kappa_{\CM}\!\big(P_3(1,4)\otimes\id_{M_2}\big) \;\ge\; \kappa_{\CM}^{\cb}\!\big(P_3(1,4)\big).
+\end{equation}
+\end{theorem}
+
+The proof is completely elementary, self-contained, and float-free, combining a one-line power-series lower bound on the logarithmic mean, two positive-coefficient polynomial certificates formally verified in Lean~4.36.0, and an exact sum-of-squares determinant identity.
+
+\begin{lemma}[Logarithmic Mean Identities and Power-Series Bound]\label{lem:logmean}
+For every $u>0$, write $t=\theta_{\log}(1,u)=\frac{u-1}{\ln u}$ (with $t=1$ at $u=1$). Then:
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+  \item For $u\ne 1$, $\partial_1\theta_{\log}(1,u)=\frac{t(t-1)}{u-1}$ and $(1-u)\big(\partial_1\theta_{\log}(u,1)-\partial_1\theta_{\log}(1,u)\big)=\frac{u+1}{u}t^2-2t$.
+  \item For all $u>0$, $\sqrt{u}\le t\le\frac{u+1}{2}$, and setting $u=s^6$ ($s=u^{1/6}>0$),
+  \begin{equation}\label{eq:tlow}
+  \theta_{\log}(1,s^6) \;\ge\; t_{\mathrm{low}}(s) \;:=\; \frac{s+s^3+s^5}{3}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), differentiating $\theta_{\log}(a,u)=\frac{a-u}{\ln a-\ln u}$ at $a=1$ gives $\partial_1\theta_{\log}(1,u)=\frac{-\ln u-(1-u)}{(\ln u)^2}=\frac{t}{u-1}(\frac{u-1}{\ln u}-1)=\frac{t(t-1)}{u-1}$. By homogeneity $\partial_1\theta_{\log}(1,u)+u\,\partial_1\theta_{\log}(u,1)=t$, so $\partial_1\theta_{\log}(u,1)=\frac{t(u-t)}{u(u-1)}$, and subtracting gives $(1-u)(\partial_1\theta_{\log}(u,1)-\partial_1\theta_{\log}(1,u))=\frac{t(t-u)}{u}+t(t-1)=\frac{u+1}{u}t^2-2t$.
+
+For (ii), writing $s=e^\tau$ ($\tau\in\mathbb{R}$) gives $\theta_{\log}(1,s^6)=s^3\frac{\sinh(3\tau)}{3\tau}$, whence $\sqrt{u}=s^3\le\theta_{\log}(1,s^6)\le s^3\cosh(3\tau)=\frac{1+s^6}{2}$ immediately from $1\le\frac{\sinh x}{x}\le\cosh x$. Moreover,
+\[
+\frac{\sinh(3\tau)}{3\tau} - \frac{1+2\cosh(2\tau)}{3}
+\;=\; \sum_{k=1}^\infty \frac{3\cdot 9^k - 2(2k+1)\cdot 4^k}{3\,(2k+1)!}\,\tau^{2k} \;\ge\; 0,
+\]
+because $3\cdot 9^k > 2(2k+1)\cdot 4^k$ for all $k\ge 1$ (base case $k=1$: $27>24$; induction step $4(2k+3)\le 9(2k+1)$, formally proved in Lean~4 as \texttt{power\_series\_logmean\_coeff}). Multiplying by $s^3=e^{3\tau}$ yields $\theta_{\log}(1,s^6)\ge s^3\frac{1+e^{2\tau}+e^{-2\tau}}{3}=\frac{s+s^3+s^5}{3}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sign-flip}]
+\emph{Part 1: Exact Bakry--\'Emery curvature $\kappa_{\BE}(P_3(1,4))=-\frac{1}{2}$.}
+For any $f=(a,0,b)\in\mathbb{R}^3$ (shifted so $f_1=0$), the Laplacian of $P_3(1,w)$ gives $\mathcal{L}f=(-a,\,a+wb,\,-wb)$ and
+\[
+2\Gamma(f)(0)=a^2,\qquad 2\Gamma(f)(1)=a^2+wb^2,\qquad 2\Gamma(f)(2)=wb^2.
+\]
+Direct evaluation of $\Gamma_2(f)=\frac{1}{2}\mathcal{L}(\Gamma(f))-\Gamma(f,\mathcal{L}f)$ yields exact vertex formulas
+\begin{align*}
+\Gamma_2(f)(0) &= \frac{w}{4}(a+b)^2 + \frac{4-w}{2}\Gamma(f)(0),\\
+4\Gamma_2(f)(1) &= (4-w)a^2 + 4wab + w(4w-1)b^2,\\
+\Gamma_2(f)(2) &= \frac{w}{4}(a+b)^2 + \frac{4w-1}{2}\Gamma(f)(2).
+\end{align*}
+At the center vertex $1$, the generalized eigenvalue equation for $\Gamma_2(f)(1)\ge\kappa\Gamma(f)(1)$ has smaller root $\kappa_{\BE}^{(1)}(w)=\frac{3(1+w)-\sqrt{25w^2-34w+25}}{4}$, which is strictly smaller than both leaf curvatures $\frac{4-w}{2}$ and $\frac{4w-1}{2}$ for all $w\ge 1$. At $w=4$, the discriminant is the exact Pythagorean square $25\cdot 4^2-34\cdot 4+25=289=17^2$, giving $\kappa_{\BE}(P_3(1,4))=\frac{15-17}{4}=-\frac{1}{2}$, explicitly certified by
+\[
+4\Gamma_2(f)(1) + 2\Gamma(f)(1) \;=\; (a+8b)^2 \;\ge\; 0,
+\]
+with equality at $f=(-8,0,1)$ ($2\Gamma(f)(1)=68$, $4\Gamma_2(f)(1)=-68$). Theorem~\ref{thm:collapse} then immediately yields $\kappa_{\CM}^{\cb}(P_3(1,4))\le\kappa_{\CM}(P_3(1,4)\otimes\id_{M_2})\le-\frac{1}{2}$.
+
+\medskip
+\emph{Part 2: Exact Erbar--Maas lower bound $\kappa_{\EM}(P_3(1,4))\ge\frac{1}{32}$.}
+By homogeneity of \eqref{eq:em-action}--\eqref{eq:em-bochner}, scale $\rho=(x,1,z)$ with $x,z>0$, set $t_1:=\theta_{\log}(1,x)$, $t_2:=\theta_{\log}(1,z)$, and write the edge differences $d_1:=\psi_1-\psi_0$, $d_2:=\psi_2-\psi_1$. Then $3\,\mathcal{A}_{P_3(1,4)}(\rho,\psi)=t_1 d_1^2+4 t_2 d_2^2$, while substituting Lemma~\ref{lem:logmean}(i) into \eqref{eq:em-bochner} yields the exact $2\times 2$ quadratic form
+\[
+3\,\mathcal{B}_{P_3(1,4)}(\rho,\psi) \;=\; B_{11} d_1^2 + B_{22} d_2^2 - 2 B_{12} d_1 d_2,
+\]
+with $B_{12}=2(t_1+t_2)$, $B_{11}=P_1(x)+Q_1(x)z$, $B_{22}=P_2(z)+Q_2(z)x$, where $Q_1(x)=2\partial_1\theta_{\log}(1,x)>0$, $Q_2(z)=2\partial_1\theta_{\log}(1,z)>0$, and
+\[
+P_1(x) = t_1 + \frac{x+1}{2x}t_1^2 - \frac{2t_1(t_1-1)}{x-1}, \qquad P_2(z) = 16t_2 + \frac{8(z+1)}{z}t_2^2 - \frac{2t_2(t_2-1)}{z-1}.
+\]
+We show that for $\kappa=\frac{1}{32}$ and \emph{every} $x,z>0$,
+\begin{equation}\label{eq:separable-bounds}
+P_1(x) - \frac{1}{32}t_1 \;\ge\; \frac{1}{2} + \frac{1}{4}t_1^2 \qquad\text{and}\qquad P_2(z) - \frac{1}{8}t_2 \;\ge\; 16 + 8t_2^2.
+\end{equation}
+\emph{Case $x\ge 1$:} Since $t_1\ge\sqrt{x}\ge 1$ and $x+1-2t_1\ge 0$ (Lemma~\ref{lem:logmean}(ii)),
+\[
+P_1(x) - \frac{1}{32}t_1 - \frac{1}{4}t_1^2 \;=\; \frac{t_1^2}{2x} + \frac{t_1(x+1-2t_1)}{x-1} + \frac{1}{4}t_1^2 - \frac{1}{32}t_1 \;\ge\; \frac{1}{2} + \frac{8t_1^2-t_1}{32} \;\ge\; \frac{1}{2}.
+\]
+Similarly for $z\ge 1$, $P_2(z)-\frac{1}{8}t_2-8t_2^2=\frac{8t_2^2}{z}+\frac{t_2(z+1-2t_2)}{z-1}+\frac{119}{8}t_2\ge 8+\frac{119}{8}>16$.
+
+\emph{Case $x\in(0,1)$:} Write $x=s^6$ with $s\in(0,1)$ and $r=s^3\in(0,1)$. Expanding $P_1(s^6)-\frac{1}{32}t_1-\frac{1}{4}t_1^2$ as a convex quadratic in $t_1$ gives $A_1(s)t_1^2-B_1(s)t_1$ with
+\[
+A_1(s) = \frac{1}{4} + \frac{1}{2r^2} + \frac{2}{1-r^2} > 0, \qquad B_1(s) = \frac{1+r^2}{1-r^2} + \frac{1}{32}.
+\]
+Its vertex lies strictly below $t_{\mathrm{low}}(s)=\frac{s+s^3+s^5}{3}$ because clearing denominators yields $2A_1(s)t_{\mathrm{low}}(s)-B_1(s)=\frac{V_1(s)}{96 s^5(1-s^6)}$ where $V_1(s)$ is degree $16$ and under $s=\frac{1}{1+u}$ ($u>0$) the numerator $(1+u)^{16}V_1(\frac{1}{1+u})$ has all $17$ coefficients strictly positive integers (minimum coefficient $32$). Hence $A_1(s)t_1^2-B_1(s)t_1 \ge A_1(s)t_{\mathrm{low}}(s)^2-B_1(s)t_{\mathrm{low}}(s)$ by Lemma~\ref{lem:logmean}(ii). Moreover,
+\[
+A_1(s)t_{\mathrm{low}}(s)^2 - B_1(s)t_{\mathrm{low}}(s) - \frac{1}{2} \;=\; \frac{\mathcal{P}_1(s)}{288 s^4(s+1)},
+\]
+where the factor $(1-s^3)$ cancels identically and $\mathcal{P}_1(s)$ is the degree-$15$ polynomial
+\begin{align*}
+\mathcal{P}_1(s) &= 8s^{15}+8s^{14}+16s^{13}+16s^{12}+24s^{11}+117s^{10}+61s^9+61s^8\\
+&\qquad +5s^7+5s^6-195s^5-96s^4+32s^3+32s^2+16s+16.
+\end{align*}
+Under the two-interval M\"obius partition of $(0,1)$ at $s=\frac{4}{5}$, both $(5+v)^{15}\mathcal{P}_1(\frac{4}{5+v})$ (for $s\in(0,\frac{4}{5}]$, $v\ge 0$) and $5^{15}(1+v)^{15}\mathcal{P}_1(\frac{4+5v}{5+5v})$ (for $s\in[\frac{4}{5},1)$, $v\ge 0$) have all $16$ coefficients strictly positive integers (minimum coefficients $16$ and $14{,}107{,}740{,}432$, respectively). Thus $\mathcal{P}_1(s)>0$ on all of $(0,1)$ (certified for all rational $s=a/b\in(0,1)$ in Lean~4 as \texttt{P1\_pos\_on\_unit\_interval}, and extending to all real $s\in(0,1)$ by continuity since the strictly positive polynomials in $v\ge 0$ hold for every real $v\ge 0$).
+
+\emph{Case $z\in(0,1)$:} Writing $z=s^6$, $P_2(s^6)-\frac{1}{8}t_2-8t_2^2=A_2(s)t_2^2-B_2(s)t_2$ with $A_2(s)=\frac{8}{r^2}+\frac{2}{1-r^2}$ and $B_2(s)=\frac{2}{1-r^2}-\frac{127}{8}$. The vertex check $2A_2t_{\mathrm{low}}-B_2>0$ has all $12$ coefficients strictly positive under $s=\frac{1}{1+u}$ (\texttt{V2\_pos\_on\_unit\_interval}), and $A_2(s)t_{\mathrm{low}}(s)^2-B_2(s)t_{\mathrm{low}}(s)-16=\frac{\mathcal{P}_2(s)}{72 s^4(s+1)}$ has all $11$ coefficients strictly positive on both $(0,\frac{1}{2}]$ ($s=\frac{1}{2+v}$) and $[\frac{1}{2},1)$ ($s=\frac{1+2v}{2+2v}$) (\texttt{P2\_pos\_on\_unit\_interval}), establishing \eqref{eq:separable-bounds}.
+
+\medskip
+\emph{Conclusion.} Dropping the strictly positive terms $Q_1(x)z>0$ and $Q_2(z)x>0$, we obtain $B_{11}-\frac{1}{32}t_1>0$, $B_{22}-\frac{1}{8}t_2>0$, and the exact sum-of-squares determinant identity
+\[
+\Big(B_{11}-\frac{1}{32}t_1\Big)\Big(B_{22}-\frac{1}{8}t_2\Big) \;\ge\; \Big(\frac{1}{2}+\frac{1}{4}t_1^2\Big)\big(16+8t_2^2\big) \;=\; 4(t_1+t_2)^2 + 2(t_1 t_2 - 2)^2 \;\ge\; B_{12}^2.
+\]
+Hence the $2\times 2$ matrix $\begin{psmallmatrix} B_{11}-\frac{1}{32}t_1 & -B_{12} \\ -B_{12} & B_{22}-\frac{1}{8}t_2 \end{psmallmatrix}$ is positive semidefinite for all $x,z>0$, proving $\kappa_{\EM}(P_3(1,4))\ge\frac{1}{32}$.
+\end{proof}
+
+\begin{proposition}[Exact Bakry--\'Emery Curvature of Unweighted Star Trees $K_{1,m}$]\label{prop:star-trees}
+For every integer $m\ge 2$, the unweighted star tree $K_{1,m}$ has exact Bakry--\'Emery curvature $\kappa_{\BE}(K_{1,m})=\frac{3-m}{2}$, and hence $\kappa_{\CM}^{\cb}(K_{1,m})\le\kappa_{\CM}(K_{1,m}\otimes\id_{M_2})\le\frac{3-m}{2}$.
+\end{proposition}
+
+\begin{proof}
+At the hub vertex $0$ with $f_0=0$ and leaf values $f_1,\dots,f_m\in\mathbb{R}$, $2\Gamma(f)(0)=\sum_{i=1}^m f_i^2$ and $4\Gamma_2(f)(0)=(3-m)\sum_{i=1}^m f_i^2 + 2(\sum_{i=1}^m f_i)^2$, which attains ratio $\frac{3-m}{2}$ whenever $\sum_{i=1}^m f_i=0$ (and exceeds it otherwise). At any leaf $i$, direct computation gives $4\Gamma_2(f)(i)=(4-m+1)f_i^2+\sum_{j\ne i}(f_i+f_j)^2\ge (3-m)\cdot 2\Gamma(f)(i)$ (verified symbolically for $m=2,\dots,6$ in Layer~2 and algebraically in Lean~4).
+\end{proof}
+
+Figure~\ref{fig:sign-flip} shows the resulting sign-flip phase diagrams for $P_3(1,w)$ ($w\in[1,8]$, with sign-flip window $w\in(\frac{13+\sqrt{105}}{8},w_{\EM}^*)\approx(2.906,6.820)$) and the unweighted stars $K_{1,m}$ ($m=2,\dots,6$), where Layer-4 numerical probes give $\kappa_{\EM}(K_{1,4})\approx +0.389>0>-\frac{1}{2}=\kappa_{\BE}(K_{1,4})$ and $\kappa_{\EM}(K_{1,5})\approx +0.109>0>-1=\kappa_{\BE}(K_{1,5})$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  name=bx1,
+  width=0.45\textwidth,
+  height=5.6cm,
+  xlabel={Edge weight $w$ in $P_3(1,w)$},
+  ylabel={Curvature $\kappa$},
+  xmin=1, xmax=8,
+  ymin=-2.6, ymax=1.30,
+  grid=both,
+  grid style={gray!20},
+  legend pos=south west,
+  legend style={font=\scriptsize, fill=white, fill opacity=0.92},
+  title={\small (a) Weighted Path $P_3(1,w)$ Sign-Flip Window},
+  title style={yshift=-2pt}
+]
+\fill[yellow!22, opacity=0.8] (axis cs:2.9059,-2.6) rectangle (axis cs:6.82,1.30);
+\addplot[forget plot, color=black!65, dashed, thin] coordinates {(1,0) (8,0)};
+
+\addplot[color=blue!75!black, very thick, mark=*, mark size=1.7pt] coordinates {
+  (1.0, 0.9357) (1.5, 1.0455) (2.0, 1.0273) (2.5, 0.9632) (2.906, 0.8949)
+  (3.0, 0.8777) (3.5, 0.7804) (4.0, 0.6751) (5.0, 0.4487) (6.0, 0.2068)
+  (7.0, -0.0459) (8.0, -0.3075)
+};
+\addlegendentry{$\kappa_{\EM}(P_3(1,w))$ (no ancilla)}
+
+\addplot[color=red!75!black, very thick, mark=square*, mark size=1.7pt] coordinates {
+  (1.0, 0.5000) (1.5, 0.5000) (2.0, 0.3625) (2.5, 0.1723) (2.906, 0.0000)
+  (3.0, -0.0414) (3.5, -0.2672) (4.0, -0.5000) (5.0, -0.9772) (6.0, -1.4629)
+  (7.0, -1.9530) (8.0, -2.4458)
+};
+\addlegendentry{$\kappa_{\BE}(P_3(1,w)) \ge \kappa_{\CM}(P_3\otimes\id_{M_2})$}
+
+\draw[green!50!black, thick, <->] (axis cs:4,0.03125) -- (axis cs:4,-0.5);
+\node[font=\tiny, anchor=west, text=green!40!black] at (axis cs:4.12,-0.34) {Thm.~\ref{thm:sign-flip}: $\ge\frac{1}{32}$ vs $-\frac{1}{2}$};
+\node[font=\scriptsize, anchor=north, text=orange!70!black] at (axis cs:4.9,1.25) {\textbf{Sign-flip window}};
+\end{axis}
+
+\begin{axis}[
+  at={(bx1.east)},
+  anchor=west,
+  xshift=1.45cm,
+  width=0.45\textwidth,
+  height=5.6cm,
+  xlabel={Degree $m$ of unweighted star $K_{1,m}$},
+  ylabel={Curvature $\kappa$},
+  xmin=1.7, xmax=6.3,
+  ymin=-1.75, ymax=1.25,
+  xtick={2,3,4,5,6},
+  grid=both,
+  grid style={gray!20},
+  legend pos=south west,
+  legend style={font=\scriptsize, fill=white, fill opacity=0.92},
+  title={\small (b) Unweighted Star Trees $K_{1,m}$},
+  title style={yshift=-2pt}
+]
+\fill[yellow!22, opacity=0.8] (axis cs:3.6,-1.75) rectangle (axis cs:5.4,1.25);
+\addplot[forget plot, color=black!65, dashed, thin] coordinates {(1.7,0) (6.3,0)};
+
+\addplot[color=blue!75!black, very thick, mark=*, mark size=2.2pt] coordinates {
+  (2, 0.9356) (3, 0.6627) (4, 0.3891) (5, 0.1092) (6, -0.1769)
+};
+\addlegendentry{$\kappa_{\EM}(K_{1,m})$ (Layer-4 probe)}
+
+\addplot[color=red!75!black, very thick, mark=square*, mark size=2.2pt] coordinates {
+  (2, 0.5) (3, 0.0) (4, -0.5) (5, -1.0) (6, -1.5)
+};
+\addlegendentry{$\kappa_{\BE}(K_{1,m})=\frac{3-m}{2}$ (Prop.~\ref{prop:star-trees})}
+
+\node[font=\scriptsize, anchor=north, text=orange!70!black] at (axis cs:4.5,1.18) {\textbf{Sign-flip} ($m\in\{4,5\}$)};
+\end{axis}
+\end{tikzpicture}
+\caption{Ancilla-induced entropic curvature sign-flip on trees. (a) On $P_3(1,w)$, classical $\kappa_{\EM}$ remains strictly positive across $w\in(2.906,6.820)$ while $\kappa_{\BE}\ge\kappa_{\CM}(P_3(1,w)\otimes\id_{M_2})$ is strictly negative; at $w=4$, Theorem~\ref{thm:sign-flip} formally certifies $\kappa_{\EM}\ge\frac{1}{32}>0>-\frac{1}{2}=\kappa_{\BE}$. (b) On unweighted star trees $K_{1,m}$, exact $\kappa_{\BE}(K_{1,m})=\frac{3-m}{2}$ flips negative at $m=4,5$ while Layer-4 numerical probes give $\kappa_{\EM}>0$.}
+\label{fig:sign-flip}
+\end{figure}
+
+\section{Layered Verification Architecture and Honest Scope Disclosure}
+
+{\sloppy
+Every mathematical and computational claim in this paper is stratified into four strictly separated verification layers, archived publicly in the companion repository \path{lluiseriksson/ancilla-collapse-entropic-bakry-emery}:
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Layer 1 (Standalone Zero-Mathlib Lean 4.36.0 Formalization).}
+  \path{lean/AncillaCollapseRicci.lean} (compiled under \path{-DwarningAsError=true} and audited by \path{lean/AuditAxioms.lean}) formally verifies: (i) the power-series induction inequality $3\cdot 9^k > 2(2k+1)\cdot 4^k$ (\path{power_series_logmean_coeff}); (ii) a certified homogeneous polynomial substitution and positivity engine (\path{evalH_substH}, \path{evalH_pos_of_allPos}); (iii) all four positivity certificates proving $\kappa_{\EM}(P_3(1,4))\ge\frac{1}{32}$ for all rational $s=a/b\in(0,1)$ (\path{V1_pos_on_unit_interval}, \path{V2_pos_on_unit_interval}, \path{P1_pos_on_unit_interval}, \path{P2_pos_on_unit_interval}), together with \path{p3_separable_sos_determinant} and \path{p3_ge1_surplus_nonneg}; (iv) the exact Pythagorean Bakry--\'Emery curvature $-\frac{1}{2}$ of $P_3(1,4)$, $\frac{3-m}{2}$ of $K_{1,m}$, and the strict anisotropic Pauli improvement at $w=(1,1,\frac{1}{2})$; and (v) the concrete $M_2(\mathbb{Z})$ Lindblad unitality, GNS symmetry, carr\'e du champ commutator identity, and arithmetic-mean Bochner collapse identity. Axiom audit confirms standard Lean~4 core axioms only (\path{propext}, \path{Classical.choice}, \path{Quot.sound}), with zero \path{sorryAx}, zero \path{Lean.ofReduceBool}, and zero \path{Lean.trustCompiler}.
+
+  \item \textbf{Layer 2 (AST-Audited Zero-Float Exact Symbolic Verification).}
+  \path{scripts/verify_ancilla_collapse.py} (and \path{pytest} suite \path{tests/test_ancilla_collapse.py}) performs a self-audit of its own abstract syntax tree (\path{ZERO_FLOAT_AST_CLEAN}) ensuring zero float literals or numerical approximations, and verifies symbolically over $\mathbb{Q}[i]$ and polynomial rings: the exact boundary-linear limits of $\theta_{\log}$, $\theta_{\WYD,\alpha}$, $L_p$, and the geometric/harmonic contrast; the exact $M_2$ collapse and $M_4$ non-self-adjoint dilation lift on a non-unitary Lindblad generator on $M_2(\mathbb{C})$; the exact Bakry--\'Emery curvatures of $P_3(1,w)$ at all three vertices, $K_{1,m}$ ($m=2,\dots,6$), and $G_w$; and all $P_3(1,4)$ polynomial certificates.
+
+  \item \textbf{Layer 3 (Analytical Proofs).}
+  The general finite-dimensional operator-algebraic proof of Theorem~\ref{thm:collapse} (Daleckii--Krein Fr\'echet derivative limit and concavity-based automatic derivative convergence), Proposition~\ref{prop:m4-lift}, Theorems~\ref{thm:depolarizing-exact}--\ref{thm:q-schemes-exact}, and the continuous-variable step from $\mathbb{Q}\cap(0,1)$ to $(0,1)$ in Theorem~\ref{thm:sign-flip} are proved analytically in Sections~2--5.
+
+  \item \textbf{Layer 4 (Strictly Separated Floating-Point Diagnostics).}
+  \path{scripts/exploratory_ancilla_collapse_probes.py} provides floating-point convergence tables for random non-abelian $M_3(\mathbb{C})$ Lindblad generators (Figure~\ref{fig:depolarizing-convergence}(b)) and numerical Erbar--Maas probes for $P_3(1,w)$ ($w\ne 4$) and $K_{1,m}$ (Figure~\ref{fig:sign-flip}). None of these floating-point probes are used in the proof of any theorem.
+\end{enumerate}
+}
+
+\section{Open Problems}
+
+We conclude with three concrete open problems motivated by the one-qubit ancilla collapse phenomenon:
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+  \item \textbf{Equality vs.\ Strict Gap Between $\kappa_{\CM}^{\cb}(G)$ and $\kappa_{\BE}(G)$.}
+  Theorem~\ref{thm:collapse} proves $\kappa_{\CM}^{\cb}(G)\le\kappa_{\CM}(G\otimes\id_{M_2})\le\kappa_{\BE}(G)$ for every finite weighted graph $G$, and Theorems~\ref{thm:depolarizing-exact}--\ref{thm:q-schemes-exact} establish equality for $K_n$ and all distance-$1$ graphs of $\mathrm{Bil}_q$, $\mathrm{Alt}_q$, and $\mathrm{Her}_{q^2}$. Does $\kappa_{\CM}^{\cb}(G)=\kappa_{\BE}(G)$ hold for all Cayley graphs (or all finite weighted graphs), or does there exist a finite graph $G$ with $\kappa_{\CM}^{\cb}(G)<\kappa_{\BE}(G)$ strictly? (The $1$-qubit anisotropic Pauli graph $G_w$ at $w=(1,1,\frac{1}{2})$ is a prime test case, where $\kappa_{\BE}(G_w)=\frac{9-\sqrt{17}}{2}\approx 2.4384$.)
+
+  \item \textbf{Ancilla Stabilization Threshold $m_*(G)$.}
+  For $K_n$ and $G_S$ ($S\in\{\mathrm{Bil}_q,\mathrm{Alt}_q,\mathrm{Her}_{q^2}\}$), the sequence $m\mapsto\kappa_{\CM}(G\otimes\id_{M_m})$ stabilizes already at $m=2$. Does there exist a finite graph $G$ (or a tracial QMS $\mathcal{L}$) whose complete entropic curvature strictly drops again at $m\ge 3$, i.e., $\kappa_{\CM}(\mathcal{L}\otimes\id_{M_3})<\kappa_{\CM}(\mathcal{L}\otimes\id_{M_2})$?
+
+  \item \textbf{Non-Tracial (KMS-Symmetric) Ancilla Collapse.}
+  For a non-tracial $\sigma$-KMS-symmetric QMS (such as the generalized amplitude damping channel), $\mathcal{L}$ is still unital ($\mathcal{L}(I_{\mathcal{M}})=0$), while the invariant state $\sigma$ is non-tracial and the Carlen--Maas metric uses $\sigma$-tilted logarithmic means \cite{CarlenMaas2017,WirthZhang2021}. Does an appropriately $\sigma$-weighted one-qubit ancilla density $\rho_\varepsilon\propto\mu\otimes|0\rangle\langle 0|+\varepsilon\sigma\otimes|1\rangle\langle 1|$ collapse $\kappa_{\CM}^{\cb}(\mathcal{L})$ to the non-tracial KMS Bakry--\'Emery curvature of \cite{WirthZhang2023}?
+\end{enumerate}
+
+\section*{Acknowledgments and AI Assistance Disclosure}
+
+The mathematical synthesis, symbolic verification scripts, Lean~4 formalization, and manuscript drafting were carried out with assistance from Google Antigravity, with independent deterministic verification of all formal claims via the Lean~4.36.0 kernel, AST-audited zero-float SymPy checks, and automated CI.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bardet2021}
+I.~Bardet, \'A.~Capel, A.~Lucia, D.~P\'erez-Garc\'ia, and C.~Rouz\'e,
+\emph{On the modified logarithmic Sobolev inequality for the heat-bath dynamics for 1D systems},
+IEEE Trans.\ Inform.\ Theory \textbf{67} (2021), 2878--2909.
+
+\bibitem{BrannanGaoJunge2022}
+M.~Brannan, L.~Gao, and M.~Junge,
+\emph{Complete logarithmic Sobolev inequalities via Ricci curvature bounded below},
+Adv.\ Math.\ \textbf{394} (2022), 108129.
+
+\bibitem{CarlenMaas2017}
+E.~A.~Carlen and J.~Maas,
+\emph{Gradient flow and entropy inequalities for quantum Markov semigroups with detailed balance},
+J.\ Funct.\ Anal.\ \textbf{273} (2017), 1810--1869.
+
+\bibitem{CarlenMaas2020}
+E.~A.~Carlen and J.~Maas,
+\emph{Non-commutative calculus, optimal transport and functional inequalities in dissipative quantum systems},
+J.\ Stat.\ Phys.\ \textbf{178} (2020), 319--378; see also Commun.\ Math.\ Phys.\ \textbf{378} (2020), 1933--1988.
+
+\bibitem{CushingLiuPeyerimhoff2017}
+D.~Cushing, S.~Liu, and N.~Peyerimhoff,
+\emph{Bakry--\'Emery curvature functions on graphs},
+Canad.\ J.\ Math.\ \textbf{72} (2020), 89--143 (arXiv:1606.01496, 2016/2017).
+
+\bibitem{DattaRouze2020}
+N.~Datta and C.~Rouz\'e,
+\emph{Relating relative entropy, optimal transport and Fisher information: a quantum HWI inequality},
+Ann.\ Henri Poincar\'e \textbf{21} (2020), 2115--2150.
+
+\bibitem{ErbarMaas2012}
+M.~Erbar and J.~Maas,
+\emph{Ricci curvature of finite Markov chains via convexity of the entropy},
+Arch.\ Ration.\ Mech.\ Anal.\ \textbf{206} (2012), 997--1038.
+
+\bibitem{Eriksson2026qSchemes}
+L.~Eriksson,
+\emph{Exact Bakry--\'Emery Ricci curvature of classical $q$-deformed additive association schemes},
+AIRR.SCIENCE Preprint \texttt{ARR-2026-2FM5E5PEK29KRRG5} (2026).
+
+\bibitem{Eriksson2026Pauli}
+L.~Eriksson,
+\emph{Exact dual transference, non-commutative entropic curvature drop, and dimension-free complete MLSI for Pauli and Weyl--Heisenberg quantum Markov semigroups},
+AIRR.SCIENCE Preprint \texttt{ARR-2026-6RQ26PJ1H997STG2} (2026).
+
+\bibitem{GaoJungeLaRacuente2020}
+L.~Gao, M.~Junge, and N.~LaRacuente,
+\emph{Fisher information and logarithmic Sobolev inequality for matrix-valued functions},
+Commun.\ Math.\ Phys.\ \textbf{375} (2020), 1787--1825.
+
+\bibitem{JungeZeng2015}
+M.~Junge and Q.~Zeng,
+\emph{Subgaussian 1-cocycles on discrete groups},
+J.\ Lond.\ Math.\ Soc.\ \textbf{92} (2015), 242--264.
+
+\bibitem{Mielke2013}
+A.~Mielke,
+\emph{Geodesic convexity of the relative entropy in reversible Markov chains},
+Calc.\ Var.\ Partial Differential Equations \textbf{48} (2013), 1--31.
+
+\bibitem{MunchWirthZhang2024}
+F.~M\"unch, M.~Wirth, and H.~Zhang,
+\emph{Ollivier and Bakry--\'Emery curvature for quantum Markov semigroups},
+arXiv:2401.05179 (2024).
+
+\bibitem{WirthZhang2021}
+M.~Wirth and H.~Zhang,
+\emph{Complete gradient estimates of quantum Markov semigroups},
+Commun.\ Math.\ Phys.\ \textbf{387} (2021), 761--791.
+
+\bibitem{WirthZhang2023}
+M.~Wirth and H.~Zhang,
+\emph{Curvature-dimension conditions for symmetric quantum Markov semigroups},
+Ann.\ Henri Poincar\'e \textbf{24} (2023), 717--750.
+
+\end{thebibliography}
+
+\end{document}
